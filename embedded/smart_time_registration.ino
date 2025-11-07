@@ -33,7 +33,7 @@ bool isCheckedIn[10];
 int tagCount = 0;
 
 // === Backend URL ===
-const char* serverName = "http://192.168.1.16/smart_time_registration/assets/backend/post_data.php";
+const char* serverName = "http://192.168.1.16/iot-herkansing-aghyad-othman/web/backend/post_data.php";
 
 void setup() {
   Serial.begin(115200);
@@ -166,7 +166,7 @@ void sendToServer(String uid, String state) {
 
     if (response.indexOf("Unknown") != -1) {
       digitalWrite(LED_RED, HIGH); // LED ON (active LOW)
-      lcd.print("⚠ Unknown Tag!");
+      lcd.print("Unknown Tag!");
       lcd.setCursor(0, 1);
       lcd.print("Access Denied");
 }     else {
