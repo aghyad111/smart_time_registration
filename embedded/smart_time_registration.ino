@@ -165,12 +165,20 @@ void sendToServer(String uid, String state) {
     Serial.println(response);
 
     if (response.indexOf("Unknown") != -1) {
-      digitalWrite(LED_RED, HIGH); // LED ON (active LOW)
+      // Turn on LED to signal unregistered tag
+      digitalWrite(LED_RED, HIGH);
       lcd.print("Unknown Tag!");
       lcd.setCursor(0, 1);
       lcd.print("Access Denied");
-}     else {
-      digitalWrite(LED_RED, LOW); // LED OFF
+
+      // Keep LED on for 3 seconds, then turn it off
+      delay(3000);
+      digitalWrite(LED_RED, LOW);
+      lcd.clear();
+      lcd.print("Scan next tag...");
+    } else {
+      // Registered user
+      digitalWrite(LED_RED, LOW);
       String name = getValue(response, "\"user\":\"", "\"");
       String status = getValue(response, "\"status\":\"", "\"");
 
@@ -178,7 +186,8 @@ void sendToServer(String uid, String state) {
       lcd.setCursor(0, 1);
       lcd.print("Checked ");
       lcd.print(status);
-}
+  }
+
 
   } else {
     Serial.print("❌ Error sending POST: ");
