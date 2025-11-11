@@ -32,6 +32,5 @@ This diagram serves as a blueprint for understanding, maintaining, and expanding
 
 ## System Architecture Diagram
 
-![System Architecture - Smart Time Registration](..iot-herkansing-aghyad-othman\docs\assets\Activity diagram(2).jpeg)
 
-![System Architecture – Smart Time Registration](../assets/Activity diagram(2).jpeg)
+![System Architecture – Smart Time Registration](../assets/Activity_diagram(2).jpg)
