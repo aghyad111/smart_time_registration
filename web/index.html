@@ -1,13 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Your website</title>
-  </head>
-  <body>
-	<h1>Hello world!</h1>
-    <p>
-        This is your webpage. In the directory 'web' you can find the files that are accessible from the web. <br />
-        If you want to visit your dashboard, please visit <a href="/dashboard">/dashboard</a>.
-    </p>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Time Registration Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Smart Time Registration</h1>
+    <p>RFID-based attendance monitoring system</p>
+  </header>
+
+  <main>
+    <section id="live-status">
+      <h2>Recent Check-ins / Check-outs</h2>
+      <table id="checkinTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Employee</th>
+            <th>Status</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" style="text-align:center;">Loading data...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Smart Time Registration – Developed by Aghyad Othman</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
