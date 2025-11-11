@@ -33,4 +33,4 @@ This diagram serves as a blueprint for understanding, maintaining, and expanding
 ## System Architecture Diagram
 
 
-![System Architecture – Smart Time Registration](../docs/assets/Activity_diagram(2).jpeg)
+![System Architecture – Smart Time Registration](assets/Activity_diagram(2).jpeg)
