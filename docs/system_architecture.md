@@ -25,6 +25,13 @@ This diagram serves as a blueprint for understanding, maintaining, and expanding
 | 🔵 **Blue Arrows** | Represent **web-based data exchange** using HTTP or HTTPS. | *HTTP POST (UID + State) between WeMos and PHP Backend* |
 | 🟢 **Green Arrows** | Represent **WiFi (TCP/IP)** connections between local network components. | *WeMos ↔ Router ↔ Host PC* |
 | 🔴 **Red Arrows** | Represent **database communication** between backend and MySQL. | *MySQL (Port 3306)* |
-| ⚙️ **Diamond Shape** | Represents an **embedded system core** or **software execution environment**. | *WeMos MCU or Apache Web Server Core* |
+| ⚙️ **Diamond Shape** | Represents an **embedded system core** or **software execution environment**. | *WeMos or Apache Web Server Core* |
 
 ---
+
+
+## System Architecture Diagram
+
+![System Architecture - Smart Time Registration](..iot-herkansing-aghyad-othman\docs\assets\Activity diagram(2).jpeg)
+
+![System Architecture – Smart Time Registration](../assets/Activity diagram(2).jpeg)
