@@ -2,9 +2,9 @@
 header('Content-Type: application/json');
 
 // === Database connection ===
-$host = "localhost";
+$host = "mariadb"; // matches service name in docker-compose.yml
 $user = "root";
-$pass = "";
+$pass = "root";
 $dbname = "smart_time_registration";
 
 $conn = new mysqli($host, $user, $pass, $dbname);
