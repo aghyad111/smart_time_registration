@@ -1,5 +1,10 @@
 # System Architecture
 
-On this page you can describe the system architecture of your full-project. This includes the architecture of the software, the hardware and the communication between them. Make sure you create a clear overview, don't forget everything that is included in the existing Docker environment.
+## Introduction
 
-Keep your system architecture up-to-date during the project. It is a living document that should reflect the current state of your project.
+The **System Architecture Diagram** of the **Smart Time Registration** project provides a complete overview of how all hardware, software, and network components work together to form a functional Internet of Things (IoT) system.
+
+It visualizes the relationships between the **embedded device**, **web application**, **database**, and **network subsystems**, showing data flows through the system - from the moment an RFID tag is scanned, to logging and displaying the employee's check-in or check-out status on the web dashboard.
+
+This diagram serves as a blueprint for understanding, maintaining, and expanding the system in future development stages (e.g., cloud integration or Blynk app monitoring).
+
