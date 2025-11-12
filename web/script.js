@@ -1,115 +1,192 @@
-async function fetchCheckins() {
-  try {
-    const response = await fetch('backend/get_data.php');
-    const data = await response.json();
-
-    const tableBody = document.querySelector('#checkinTable tbody');
-    tableBody.innerHTML = ''; // clear old rows
-
-    if (data.success && data.checkins.length > 0) {
-      data.checkins.forEach(entry => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${entry.id}</td>
-          <td>${entry.name}</td>
-          <td class="status-${entry.status}">${entry.status}</td>
-          <td>${entry.timestamp}</td>
-        `;
-        tableBody.appendChild(row);
-      });
-    } else {
-      tableBody.innerHTML = '<tr><td colspan="4">No data available</td></tr>';
-    }
-
-  } catch (error) {
-    console.error('Error fetching data:', error);
-  }
-}
-
-// Fetch data every 5 seconds
-setInterval(fetchCheckins, 5000);
-fetchCheckins();
-
-
-
+let allLatest = [];
+let allHistory = [];
 let chart;
+
+// === Fetch data from backend ===
 async function fetchCheckins() {
   try {
-    const response = await fetch('backend/get_data.php');
+    const response = await fetch("backend/get_data.php");
     const data = await response.json();
 
-    const tableBody = document.querySelector('#checkinTable tbody');
-    tableBody.innerHTML = '';
+    if (data.success) {
+      allLatest = data.latest;
+      allHistory = data.history;
 
-    if (data.success && data.checkins.length > 0) {
-      let inCount = 0, outCount = 0;
-      const timeLabels = {};
-      
-      data.checkins.forEach(entry => {
-        // Count totals
-        if (entry.status === "IN") inCount++;
-        else if (entry.status === "OUT") outCount++;
-
-        // Group by hour (for chart)
-        const hour = new Date(entry.timestamp).getHours();
-        if (!timeLabels[hour]) timeLabels[hour] = { IN: 0, OUT: 0 };
-        timeLabels[hour][entry.status]++;
-
-        // Add to table
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${entry.id}</td>
-          <td>${entry.name}</td>
-          <td class="status-${entry.status}">${entry.status}</td>
-          <td>${entry.timestamp}</td>
-        `;
-        tableBody.appendChild(row);
+      renderMainTable(allLatest);
+      updateStatsAndChart({
+        inCount: allLatest.filter(e => e.status === "IN").length,
+        outCount: allLatest.filter(e => e.status === "OUT").length,
+        totalEmployees: allLatest.length
       });
-
-      // Update counters
-      document.getElementById("inCount").textContent = inCount;
-      document.getElementById("outCount").textContent = outCount;
-      document.getElementById("totalEmployees").textContent = inCount + outCount;
-
-      // Build Chart Data
-      const labels = Object.keys(timeLabels).map(h => `${h}:00`);
-      const inData = Object.values(timeLabels).map(d => d.IN);
-      const outData = Object.values(timeLabels).map(d => d.OUT);
-
-      if (!chart) {
-        const ctx = document.getElementById("checkinChart").getContext("2d");
-        chart = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: labels,
-            datasets: [
-              { label: "Checked IN", data: inData, backgroundColor: "rgba(0,200,83,0.6)" },
-              { label: "Checked OUT", data: outData, backgroundColor: "rgba(229,57,53,0.6)" }
-            ]
-          },
-          options: {
-            responsive: true,
-            plugins: { legend: { position: "bottom" } },
-            scales: { y: { beginAtZero: true } }
-          }
-        });
-      } else {
-        chart.data.labels = labels;
-        chart.data.datasets[0].data = inData;
-        chart.data.datasets[1].data = outData;
-        chart.update();
-      }
-
     } else {
-      tableBody.innerHTML = '<tr><td colspan="4">No data available</td></tr>';
+      renderEmptyMainTable();
     }
-
   } catch (error) {
-    console.error('Error fetching data:', error);
+    console.error("Error fetching data:", error);
   }
 }
 
-// Fetch data every 5 seconds
+// === Render main employee table (latest only) ===
+function renderMainTable(data) {
+  const tbody = document.querySelector("#employeeTable tbody");
+  tbody.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    renderEmptyMainTable();
+    return;
+  }
+
+  data.forEach(emp => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${emp.user_id}</td>
+      <td><a href="#" class="employee-link" data-id="${emp.user_id}" data-name="${emp.name}">${emp.name}</a></td>
+      <td class="status-${emp.status}">${emp.status}</td>
+      <td>${emp.timestamp}</td>
+    `;
+    tbody.appendChild(row);
+  });
+
+  // Enable clicking employee names
+  document.querySelectorAll(".employee-link").forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const userId = e.target.dataset.id;
+      const userName = e.target.dataset.name;
+      showEmployeeHistory(userId, userName);
+    });
+  });
+}
+
+function renderEmptyMainTable() {
+  const tbody = document.querySelector("#employeeTable tbody");
+  tbody.innerHTML = `<tr><td colspan="4" class="text-center">No employees found</td></tr>`;
+}
+
+// === Show full history for clicked employee ===
+function showEmployeeHistory(userId, userName) {
+  // Hide main table
+  document.querySelector("#employeeTable").closest(".card").classList.add("d-none");
+
+  // Show history card
+  document.getElementById("historyCard").classList.remove("d-none");
+  document.getElementById("historyTitle").textContent = `${userName} — Full Check-in/Out History`;
+
+  const tbody = document.querySelector("#historyTable tbody");
+  tbody.innerHTML = "";
+
+  const records = allHistory.filter(r => r.user_id === userId);
+  if (records.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="3" class="text-center">No history found</td></tr>`;
+    return;
+  }
+
+  records.forEach(r => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${r.record_id}</td>
+      <td class="status-${r.status}">${r.status}</td>
+      <td>${r.timestamp}</td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+// === Back button to return to main table ===
+document.getElementById("backButton").addEventListener("click", () => {
+  document.getElementById("historyCard").classList.add("d-none");
+  document.querySelector("#employeeTable").closest(".card").classList.remove("d-none");
+});
+
+// === Stats + Chart (Current Employee Overview) ===
+function updateStatsAndChart(summary) {
+  if (!summary) return;
+
+  // Update statistic cards
+  document.getElementById("inCount").textContent = summary.inCount;
+  document.getElementById("outCount").textContent = summary.outCount;
+  document.getElementById("totalEmployees").textContent = summary.totalEmployees;
+
+  const ctx = document.getElementById("checkinChart").getContext("2d");
+
+  if (!chart) {
+    chart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Checked IN", "Checked OUT"],
+        datasets: [
+          {
+            label: "Current Employees",
+            data: [summary.inCount, summary.outCount],
+            backgroundColor: [
+              "rgba(40, 167, 69, 0.8)",
+              "rgba(220, 53, 69, 0.8)"
+            ],
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          title: {
+            display: true,
+            text: "Current Employee Status",
+            color: getComputedStyle(document.body).getPropertyValue("--text-color").trim(),
+            font: { size: 16, weight: "bold" }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              color: getComputedStyle(document.body).getPropertyValue("--text-color").trim()
+            },
+            grid: {
+              color: getComputedStyle(document.body).getPropertyValue("--table-border").trim()
+            }
+          },
+          x: {
+            ticks: {
+              color: getComputedStyle(document.body).getPropertyValue("--text-color").trim()
+            },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  } else {
+    chart.data.datasets[0].data = [summary.inCount, summary.outCount];
+    chart.options.plugins.title.color = getComputedStyle(document.body).getPropertyValue("--text-color").trim();
+    chart.update();
+  }
+}
+
+// === Theme Toggle ===
+document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.getElementById("themeToggle");
+  const body = document.body;
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme) {
+    body.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const isDark = body.getAttribute("data-theme") === "dark";
+    body.setAttribute("data-theme", isDark ? "light" : "dark");
+    themeToggle.textContent = isDark ? "🌙 Dark Mode" : "☀️ Light Mode";
+    localStorage.setItem("theme", isDark ? "light" : "dark");
+
+    // Update chart colors when theme changes
+    Chart.defaults.color = getComputedStyle(document.body).getPropertyValue("--text-color");
+    Chart.defaults.borderColor = getComputedStyle(document.body).getPropertyValue("--table-border");
+    if (chart) chart.update();
+  });
+});
+
+// Auto-refresh every 5 seconds
 setInterval(fetchCheckins, 5000);
 fetchCheckins();
-
