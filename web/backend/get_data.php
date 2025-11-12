@@ -11,22 +11,55 @@ if ($conn->connect_error) {
     die(json_encode(["success" => false, "message" => "DB connection failed: " . $conn->connect_error]));
 }
 
-// Fetch last 20 check-ins
-$query = "
-    SELECT c.id, u.name, c.status, c.timestamp 
+// === Latest record per employee ===
+$query_latest = "
+    SELECT 
+        u.user_id,
+        u.name,
+        c.status,
+        c.timestamp
+    FROM checkins c
+    JOIN users u ON c.user_id = u.user_id
+    WHERE c.id IN (
+        SELECT MAX(id) FROM checkins GROUP BY user_id
+    )
+    ORDER BY u.name ASC
+";
+
+$result_latest = $conn->query($query_latest);
+$latest = [];
+if ($result_latest) {
+    while ($row = $result_latest->fetch_assoc()) {
+        $latest[] = $row;
+    }
+}
+
+// === Full history (for detail view) ===
+$query_history = "
+    SELECT 
+        c.id AS record_id,
+        u.user_id,
+        u.name,
+        c.status,
+        c.timestamp
     FROM checkins c
     JOIN users u ON c.user_id = u.user_id
     ORDER BY c.timestamp DESC
-    LIMIT 20
 ";
-$result = $conn->query($query);
 
-$data = [];
-while ($row = $result->fetch_assoc()) {
-    $data[] = $row;
+$result_history = $conn->query($query_history);
+$history = [];
+if ($result_history) {
+    while ($row = $result_history->fetch_assoc()) {
+        $history[] = $row;
+    }
 }
 
-echo json_encode(["success" => true, "checkins" => $data]);
+echo json_encode([
+    "success" => true,
+    "latest" => $latest,
+    "history" => $history
+]);
 
 $conn->close();
 ?>
