@@ -63,3 +63,19 @@ footer {
   color: #666;
   font-size: 0.9em;
 }
+
+
+.status-IN {
+  color: #2e7d32;
+  font-weight: bold;
+}
+.status-OUT {
+  color: #c62828;
+  font-weight: bold;
+}
+.card {
+  border-radius: 8px;
+}
+.card-header {
+  font-weight: 600;
+}
