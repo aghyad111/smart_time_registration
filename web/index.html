@@ -9,17 +9,30 @@
 </head>
 <body>
   <nav class="navbar navbar-dark bg-primary shadow-sm">
-    <div class="container-fluid">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
       <span class="navbar-brand mb-0 h1">📋 Smart Time Registration</span>
-      <span class="text-white">RFID Attendance System</span>
+      <div>
+        <span class="text-white me-3">RFID Attendance System</span>
+        <button id="themeToggle" class="btn btn-light btn-sm">🌙 Dark Mode</button>
+      </div>
     </div>
   </nav>
 
   <div class="container mt-4">
+    <!-- Filters -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <input type="text" id="searchInput" class="form-control w-auto" placeholder="🔍 Search employee..." onkeyup="applyFilters()">
+      <select id="statusFilter" class="form-select w-auto" onchange="applyFilters()">
+        <option value="ALL">All</option>
+        <option value="IN">Checked IN</option>
+        <option value="OUT">Checked OUT</option>
+      </select>
+    </div>
+
     <!-- Live Statistics Cards -->
     <div class="row text-center mb-4" id="stats-cards">
       <div class="col-md-4">
-        <div class="card text-bg-success mb-3">
+        <div class="card stat-card in mb-3 shadow">
           <div class="card-body">
             <h5 class="card-title">Employees Checked IN</h5>
             <p id="inCount" class="card-text fs-3">0</p>
@@ -27,7 +40,7 @@
         </div>
       </div>
       <div class="col-md-4">
-        <div class="card text-bg-danger mb-3">
+        <div class="card stat-card out mb-3 shadow">
           <div class="card-body">
             <h5 class="card-title">Employees Checked OUT</h5>
             <p id="outCount" class="card-text fs-3">0</p>
@@ -35,7 +48,7 @@
         </div>
       </div>
       <div class="col-md-4">
-        <div class="card text-bg-info mb-3">
+        <div class="card stat-card total mb-3 shadow">
           <div class="card-body">
             <h5 class="card-title">Total Employees</h5>
             <p id="totalEmployees" class="card-text fs-3">0</p>
@@ -44,19 +57,20 @@
       </div>
     </div>
 
-    <!-- Recent Logs Table -->
-    <div class="card shadow-sm">
+
+          <!-- Main Table -->
+    <div class="card shadow-sm mb-4">
       <div class="card-header bg-primary text-white">
-        <h5 class="mb-0">Recent Check-ins / Check-outs</h5>
+        <h5 class="mb-0">Current Employee Status</h5>
       </div>
       <div class="card-body table-responsive">
-        <table class="table table-striped table-hover align-middle" id="checkinTable">
+        <table class="table table-striped table-hover align-middle" id="employeeTable">
           <thead>
             <tr>
-              <th>ID</th>
+              <th>Employee ID</th>
               <th>Employee</th>
               <th>Status</th>
-              <th>Timestamp</th>
+              <th>Last Action Time</th>
             </tr>
           </thead>
           <tbody>
@@ -65,6 +79,27 @@
         </table>
       </div>
     </div>
+
+    <!-- Detailed Activity Table (hidden by default) -->
+    <div class="card shadow-sm d-none" id="historyCard">
+      <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0" id="historyTitle">Employee History</h5>
+        <button class="btn btn-light btn-sm" id="backButton">⬅ Back</button>
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-striped table-hover align-middle" id="historyTable">
+          <thead>
+            <tr>
+              <th>Record ID</th>
+              <th>Status</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
 
     <!-- Chart -->
     <div class="card mt-4 shadow-sm">
