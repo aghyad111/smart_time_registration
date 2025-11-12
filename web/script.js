@@ -58,6 +58,22 @@ function renderMainTable(data) {
   });
 }
 
+// === Filter Functionality ===
+function applyFilters() {
+  const searchValue = document.getElementById('searchInput').value.toLowerCase();
+  const statusValue = document.getElementById('statusFilter').value;
+
+  // Filter only the latest employee data
+  const filtered = allLatest.filter(entry => {
+    const matchesName = entry.name.toLowerCase().includes(searchValue);
+    const matchesStatus = (statusValue === "ALL") || (entry.status === statusValue);
+    return matchesName && matchesStatus;
+  });
+
+  renderMainTable(filtered);
+}
+
+
 function renderEmptyMainTable() {
   const tbody = document.querySelector("#employeeTable tbody");
   tbody.innerHTML = `<tr><td colspan="4" class="text-center">No employees found</td></tr>`;
