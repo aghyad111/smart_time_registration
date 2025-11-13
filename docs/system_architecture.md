@@ -33,7 +33,7 @@ This diagram serves as a blueprint for understanding, maintaining, and expanding
 ## System Architecture Diagram
 
 
-![System Architecture – Smart Time Registration](assets/Activity_diagram(2).jpeg)
+![System Architecture – Smart Time Registration](assets/Activity_diagram(3).jpeg)
 
 
 ## ⚙️ Explanation of Components
@@ -53,3 +53,11 @@ It reads RFID tags and controls the output indicators based on the backend respo
 - **ESP8266 WiFi + HTTPClient Libraries:** Enable Wi-Fi connectivity and HTTP requests.  
 - **MFRC522 Library:** Handles RFID reading and UID extraction.  
 - **LiquidCrystal_I2C Library:** Displays information on the LCD screen.  
+
+
+**Communication Protocols:**
+- **SPI:** Between WeMos D1 Mini and RC522 RFID Reader.  
+- **I²C:** Between WeMos D1 Mini and LCD Display.  
+- **GPIO:** Used to control the Red LED indicator.  
+- **HTTP (Port 80):** For sending UID and status to the backend.  
+- **TCP/IP over WiFi:** For network connection via the local access point.  
