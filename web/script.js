@@ -2,6 +2,9 @@ let allLatest = [];
 let allHistory = [];
 let chart;
 
+// ⭐ NEW: Track whether a filter is active
+let filterActive = false;
+
 // === Fetch data from backend ===
 async function fetchCheckins() {
   try {
@@ -12,7 +15,12 @@ async function fetchCheckins() {
       allLatest = data.latest;
       allHistory = data.history;
 
-      renderMainTable(allLatest);
+      // Update main table ONLY if no filter is active
+      if (!filterActive) {
+        renderMainTable(allLatest);
+      }
+
+      // Update stats & chart always
       updateStatsAndChart({
         inCount: allLatest.filter(e => e.status === "IN").length,
         outCount: allLatest.filter(e => e.status === "OUT").length,
@@ -47,7 +55,6 @@ function renderMainTable(data) {
     tbody.appendChild(row);
   });
 
-  // Enable clicking employee names
   document.querySelectorAll(".employee-link").forEach(link => {
     link.addEventListener("click", e => {
       e.preventDefault();
@@ -58,12 +65,14 @@ function renderMainTable(data) {
   });
 }
 
-// === Filter Functionality ===
+// === Filter Functionality (Main Table Only) ===
 function applyFilters() {
   const searchValue = document.getElementById('searchInput').value.toLowerCase();
   const statusValue = document.getElementById('statusFilter').value;
 
-  // Filter only the latest employee data
+  // ⭐ Mark filter as active only if something is filtered
+  filterActive = (searchValue !== "" || statusValue !== "ALL");
+
   const filtered = allLatest.filter(entry => {
     const matchesName = entry.name.toLowerCase().includes(searchValue);
     const matchesStatus = (statusValue === "ALL") || (entry.status === statusValue);
@@ -73,7 +82,6 @@ function applyFilters() {
   renderMainTable(filtered);
 }
 
-
 function renderEmptyMainTable() {
   const tbody = document.querySelector("#employeeTable tbody");
   tbody.innerHTML = `<tr><td colspan="4" class="text-center">No employees found</td></tr>`;
@@ -81,10 +89,7 @@ function renderEmptyMainTable() {
 
 // === Show full history for clicked employee ===
 function showEmployeeHistory(userId, userName) {
-  // Hide main table
   document.querySelector("#employeeTable").closest(".card").classList.add("d-none");
-
-  // Show history card
   document.getElementById("historyCard").classList.remove("d-none");
   document.getElementById("historyTitle").textContent = `${userName} — Full Check-in/Out History`;
 
@@ -118,7 +123,6 @@ document.getElementById("backButton").addEventListener("click", () => {
 function updateStatsAndChart(summary) {
   if (!summary) return;
 
-  // Update statistic cards
   document.getElementById("inCount").textContent = summary.inCount;
   document.getElementById("outCount").textContent = summary.outCount;
   document.getElementById("totalEmployees").textContent = summary.totalEmployees;
@@ -196,13 +200,17 @@ document.addEventListener("DOMContentLoaded", () => {
     themeToggle.textContent = isDark ? "🌙 Dark Mode" : "☀️ Light Mode";
     localStorage.setItem("theme", isDark ? "light" : "dark");
 
-    // Update chart colors when theme changes
     Chart.defaults.color = getComputedStyle(document.body).getPropertyValue("--text-color");
     Chart.defaults.borderColor = getComputedStyle(document.body).getPropertyValue("--table-border");
     if (chart) chart.update();
   });
 });
 
-// Auto-refresh every 5 seconds
-setInterval(fetchCheckins, 5000);
+// === Auto-refresh every 5 seconds (only if no filter active) ===
+setInterval(() => {
+  if (!filterActive) {
+    fetchCheckins();
+  }
+}, 5000);
+
 fetchCheckins();
