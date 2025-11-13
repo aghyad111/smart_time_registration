@@ -3,7 +3,7 @@ header('Content-Type: application/json');
 
 $host = "mariadb";
 $user = "root";
-$pass = "root";
+$pass = "7YKyE8R2AhKzswfN";
 $dbname = "smart_time_registration";
 
 $conn = new mysqli($host, $user, $pass, $dbname);

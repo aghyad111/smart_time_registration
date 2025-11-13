@@ -34,3 +34,22 @@ This diagram serves as a blueprint for understanding, maintaining, and expanding
 
 
 ![System Architecture – Smart Time Registration](assets/Activity_diagram(2).jpeg)
+
+
+## ⚙️ Explanation of Components
+
+### 🧠 Embedded System Subsystem (WeMos D1 Mini)
+This subsystem handles the **data collection and device control** part of the IoT system.  
+It reads RFID tags and controls the output indicators based on the backend response.
+
+**Hardware Components:**
+- **WeMos D1 Mini (ESP8266):** The microcontroller that connects to Wi-Fi and runs the embedded logic.  
+- **RC522 RFID Reader (Input):** Detects and reads unique RFID tag IDs from employee cards.  
+- **LCD 16x2 I2C Display (Output):** Displays employee name and check-in/out status.  
+- **Red LED (Output):** Lights up when an unregistered tag is detected (Access Denied).  
+
+**Software Components:**
+- **C/C++ Arduino Program:** Contains the check-in/out logic and communication with backend.  
+- **ESP8266 WiFi + HTTPClient Libraries:** Enable Wi-Fi connectivity and HTTP requests.  
+- **MFRC522 Library:** Handles RFID reading and UID extraction.  
+- **LiquidCrystal_I2C Library:** Displays information on the LCD screen.  
