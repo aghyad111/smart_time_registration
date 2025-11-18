@@ -33,7 +33,7 @@ This diagram serves as a blueprint for understanding, maintaining, and expanding
 ## System Architecture Diagram
 
 
-![System Architecture – Smart Time Registration](assets/Activity_diagram(3).jpeg)
+![System Architecture – Smart Time Registration](assets/Activity_diagram(4).jpeg)
 
 
 ## ⚙️ Explanation of Components
@@ -108,7 +108,6 @@ host = "mariadb"
 #  4. Frontend (Nginx Web Server Container)
 
 Frontend files are located in the `web/` directory.
-
 ## 4.1 Files
 - `index.html`
 - `script.js`
