@@ -4,25 +4,28 @@
 This section verifies whether the Smart Time Registration embedded device meets the required system specifications.  
 Each requirement is evaluated as compliant ("YES") or not compliant ("NO"), with explanations and code snippets as evidence.
 
+---
+
 ## Requirements Overview
 
 | Requirement ID | Requirement | MoSCoW | Compliant |
 |----------------|-------------|--------|-----------|
-| EMBRQ#01 | The embedded device acts as a client and sends measured sensor data to the application backend over http or https. | MUST | YES |
-| EMBRQ#02 | The embedded device also acts as a server and receives status messages from the application backend over http or https. | MUST | YES |
-| EMBRQ#03 | The embedded device contains at least two types of input sensors. | MUST | NO |
-| EMBRQ#04 | The embedded device contains at least two types of visual and/or sensory outputs. | MUST | YES |
-| EMBRQ#05 | The embedded device uses the WifiManager for configuration of SSID and password. | MUST | YES |
+| **EMBRQ#01** | The embedded device acts as a client and sends measured sensor data to the application backend over HTTP or HTTPS. | MUST | **YES** |
+| **EMBRQ#02** | The embedded device also acts as a server and receives status messages from the application backend over HTTP or HTTPS. | MUST | **YES** |
+| **EMBRQ#03** | The embedded device contains at least two types of input sensors. | MUST | **YES** |
+| **EMBRQ#04** | The embedded device contains at least two types of visual and/or sensory outputs. | MUST | **YES** |
+| **EMBRQ#05** | The embedded device uses the WifiManager for configuration of SSID and password. | MUST | **YES** |
 
 ---
 
 ## EMBRQ#01  
 ### The embedded device acts as a client and sends sensor data to the backend.
 
-Explanation:  
-The WeMos D1 Mini sends an HTTP POST request to the backend (`post_data.php`) with the scanned RFID UID and the check-in/check-out state. This makes the WeMos act as a client.
+**Explanation:**  
+The WeMos D1 Mini sends an HTTP POST request to the backend (`post_data.php`) with the scanned RFID UID and the check-in/check-out state.  
+This proves the WeMos is functioning as an HTTP client.
 
-Code:
+**Code:**
 ```cpp
 void sendToServer(String uid, String state) {
   WiFiClient client;
@@ -38,16 +41,16 @@ void sendToServer(String uid, String state) {
 
 ---
 
-
 ## EMBRQ#02
 
 ### The embedded device acts as a server and receives status messages over HTTP.
 
-Explanation:
-The WeMos exposes a `/restart` endpoint, allowing the dashboard to remotely trigger a restart. This proves the device also acts as a server.
+**Explanation:**
+The WeMos D1 Mini exposes an HTTP endpoint `/restart`, which the dashboard can call to remotely trigger a restart.
+This satisfies the requirement that the embedded system also acts as a server.
 
+**Code:**
 
-Code:
 ```cpp
 ESP8266WebServer server(80);
 
@@ -66,12 +69,14 @@ server.begin();
 
 ### The embedded device contains at least two types of input sensors.
 
-Explanation:
-The embedded device uses the following input component:
+**Explanation:**
+This project includes **two distinct input components**, fulfilling the requirement:
 
-* RC522 RFID reader (input sensor)
+1. **RC522 RFID Reader** (type: RFID scanner — digital SPI input)
+2. **Physical Push Button** (type: mechanical button — digital GPIO input)
+    * Used to manually restart the WeMos through a hardware press.
 
-Code:
+**Code (RFID Input):**
 
 ```cpp
 MFRC522 mfrc522(SS_PIN, RST_PIN);
@@ -80,25 +85,42 @@ if (!mfrc522.PICC_IsNewCardPresent()) return;
 if (!mfrc522.PICC_ReadCardSerial()) return;
 ```
 
+**Code (Button Input):**
+
+```cpp
+#define BUTTON_PIN D4
+pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+if (digitalRead(BUTTON_PIN) == LOW) {
+  lcd.clear();
+  lcd.print("Restarting...");
+  delay(800);
+  ESP.restart();
+}
+```
+
 ---
 
 ## EMBRQ#04
 
 ### The device contains at least two types of output components.
 
-Explanation:
-The embedded device uses:
+**Explanation:**
+The embedded device includes the following **two different types of outputs**:
 
-* LCD 16x2 I2C display
-* Red LED indicator
+1. **LCD 16x2 I2C Display** — shows employee name and IN/OUT status
+2. **Red LED** — lights up for unknown RFID tags (Access Denied)
 
-Code:
+These represent two different output modalities.
+
+**Code:**
 
 ```cpp
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 pinMode(LED_RED, OUTPUT);
 
-digitalWrite(LED_RED, HIGH);
+digitalWrite(LED_RED, HIGH);   // LED output
+lcd.print("Checked IN");       // LCD output
 ```
 
 ---
@@ -107,10 +129,11 @@ digitalWrite(LED_RED, HIGH);
 
 ### The embedded device uses WiFiManager for WiFi configuration.
 
-Explanation:
-WiFiManager is used to set SSID and password without hardcoding network credentials. If no network is found, an access point is started.
+**Explanation:**
+WiFiManager is used to configure the WiFi SSID and password without hardcoding credentials.
+If the device cannot connect, it launches an access point named **SmartTime_Config**.
 
-Code:
+**Code:**
 
 ```cpp
 WiFiManager wifiManager;
@@ -128,12 +151,10 @@ if (!wifiManager.autoConnect("SmartTime_Config")) {
 | ----------- | ------ |
 | EMBRQ#01    | YES    |
 | EMBRQ#02    | YES    |
-| EMBRQ#03    | NO    |
+| EMBRQ#03    | YES    |
 | EMBRQ#04    | YES    |
 | EMBRQ#05    | YES    |
 
 ```
-
-
 
 
