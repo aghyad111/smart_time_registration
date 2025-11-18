@@ -62,6 +62,7 @@ It reads RFID tags and controls the output indicators based on the backend respo
 - **HTTP (Port 80):** For sending UID and status to the backend.  
 - **TCP/IP over WiFi:** For network connection via the local access point.  
 
+
 ##  Web Server Subsystem (Docker Environment)
 
 ### Docker Services
@@ -74,10 +75,108 @@ It reads RFID tags and controls the output indicators based on the backend respo
 | tunnel | Optional public tunnel for remote access |
 
 
-####  Backend (PHP Module)
-- Files: `post_data.php`, `get_data.php`
-- Tasks:
-  - Receives RFID tag UID and state from WeMos via HTTP POST.
-  - Validates UID against the database (rfid_tags table).
-  - Logs check-in/out events in the `checkins` table.
-  - Sends JSON responses back to WeMos with user details or error messages.
+#  3. Backend API (PHP-FPM Container)
+
+All backend logic is contained in the `web/backend/` directory.
+
+## 3.1 Backend Files
+
+### ✔ `post_data.php`
+- Receives UID + state (`IN` or `OUT`) from WeMos  
+- Validates the RFID tag via `rfid_tags` table  
+- Inserts a new record into `checkins`  
+- Returns JSON response (user, status, message)
+
+### ✔ `get_data.php`
+- Returns:
+  - Latest status per employee  
+  - Full history for the dashboard  
+- Aggregates and formats results into JSON  
+
+## 3.2 Responsibilities
+- Accept data from embedded device  
+- Validate RFID tags  
+- Insert attendance records  
+- Provide live data to dashboard (JSON)  
+
+## 3.3 Communication
+Backend connects to MariaDB using Docker’s internal hostname:
+host = "mariadb"
+
+---
+
+#  4. Frontend (Nginx Web Server Container)
+
+Frontend files are located in the `web/` directory.
+
+## 4.1 Files
+- `index.html`
+- `script.js`
+- `style.css`
+
+## 4.2 Responsibilities
+- Show live employee statuses  
+- Provide search and filter functions  
+- Show full history on click  
+- Update real-time chart  
+- Auto-refresh latest data  
+- Support dark/light theme  
+
+## 4.3 Data Flow
+Frontend makes an HTTP GET request:
+
+GET backend/get_data.php
+
+
+To retrieve:
+- Latest check-in/out per user  
+- Full history (for profile view)  
+
+---
+
+
+###  Database Subsystem (MySQL)
+The **MySQL database** stores all user and attendance data.
+
+**Tables:**
+- `users` → stores employee information (user_id, name).  
+- `rfid_tags` → links RFID UIDs to specific users.  
+- `checkins` → stores timestamps and IN/OUT status for each RFID scan.
+
+**Protocol:**  
+- **MySQL (Port 3306):** Used for data communication between backend and database.
+
+---
+
+
+# 🗄️ 5. Database Subsystem (MariaDB)
+
+The MariaDB container stores all project data.
+
+## 5.1 Tables
+
+### ✔ `users`
+- user_id  
+- name  
+- email  
+- department  
+
+### ✔ `rfid_tags`
+- tag_id  
+- uid  
+- user_id (FK → users)  
+
+### ✔ `checkins`
+- id  
+- tag_id (FK → rfid_tags)  
+- user_id (FK → users)  
+- status (IN/OUT)  
+- timestamp  
+
+## 5.2 Communication
+- MySQL internal port **3306**
+- Accessed by:
+  - Backend scripts  
+  - phpMyAdmin  
+
+---
