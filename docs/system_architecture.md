@@ -61,3 +61,23 @@ It reads RFID tags and controls the output indicators based on the backend respo
 - **GPIO:** Used to control the Red LED indicator.  
 - **HTTP (Port 80):** For sending UID and status to the backend.  
 - **TCP/IP over WiFi:** For network connection via the local access point.  
+
+##  Web Server Subsystem (Docker Environment)
+
+### Docker Services
+| Container | Description |
+|-----------|-------------|
+| nginx | Serves frontend and proxies PHP requests |
+| php (php-fpm) | Executes all backend PHP scripts |
+| mariadb | Stores user, RFID, and attendance data |
+| phpmyadmin | Web interface for managing the database |
+| tunnel | Optional public tunnel for remote access |
+
+
+####  Backend (PHP Module)
+- Files: `post_data.php`, `get_data.php`
+- Tasks:
+  - Receives RFID tag UID and state from WeMos via HTTP POST.
+  - Validates UID against the database (rfid_tags table).
+  - Logs check-in/out events in the `checkins` table.
+  - Sends JSON responses back to WeMos with user details or error messages.
