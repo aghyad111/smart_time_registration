@@ -214,3 +214,19 @@ setInterval(() => {
 }, 5000);
 
 fetchCheckins();
+
+
+document.getElementById("restartDevice").addEventListener("click", () => {
+  if (!confirm("Are you sure you want to restart the device?")) return;
+
+  const url = "http://192.168.1.133/restart?ts=" + Date.now();
+
+  // ⭐ no-cors prevents Firefox popup
+  fetch(url, {
+    method: "GET",
+    mode: "no-cors",
+    cache: "no-store"
+  });
+
+  alert("Device is restarting… please wait 10 seconds.");
+});
