@@ -72,7 +72,7 @@ It ensures:
 - Reproducibility of the hardware
 - Clear visibility of all connections
 - Complete transparency of all component specifications  
-```
+
 
 ---
 
