@@ -149,7 +149,7 @@ The **MySQL database** stores all user and attendance data.
 ---
 
 
-# 🗄️ 5. Database Subsystem (MariaDB)
+#  5. Database Subsystem (MariaDB)
 
 The MariaDB container stores all project data.
 
@@ -180,3 +180,49 @@ The MariaDB container stores all project data.
   - phpMyAdmin  
 
 ---
+
+
+#  6. Host System (Laptop / PC)
+
+Your local machine:
+
+- Runs Docker Engine  
+- Hosts Docker containers  
+- Opens dashboard via browser  
+- Accesses phpMyAdmin for database management  
+
+---
+
+#  7. Network Access Point (Router)
+
+Responsibilities:
+- Connects WeMos to the same LAN as Docker  
+- Routes HTTP traffic to backend  
+- Ensures stable WiFi communication  
+
+---
+
+#  8. End-to-End Communication Flow
+
+| Step | Action |
+|------|--------|
+| 1 | User scans RFID tag |
+| 2 | WeMos reads UID via RC522 (SPI) |
+| 3 | WeMos decides IN/OUT state |
+| 4 | WeMos sends HTTP POST → `post_data.php` |
+| 5 | Backend finds tag owner, inserts record |
+| 6 | MariaDB stores new check-in/out |
+| 7 | Dashboard calls `get_data.php` |
+| 8 | Dashboard updates table, history, and chart |
+
+---
+
+#  Summary
+
+The system is divided into clearly structured subsystems:
+
+- Hardware: WeMos, RC522, LCD, LED  
+- Communication: SPI / I²C / HTTP / MySQL  
+- Backend: PHP scripts in a Docker container  
+- Database: MariaDB storing all attendance records  
+- Frontend: Dashboard with live updates, filters, history, and charts  
