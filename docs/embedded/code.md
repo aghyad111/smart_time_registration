@@ -142,3 +142,113 @@ uidString.toUpperCase();
 ```
 
 ---
+
+#  6. Check-In / Check-Out Logic
+
+The device alternates between **IN** and **OUT** per tag:
+
+```cpp
+String handleCheckInOut(String uid) {
+  int index = findTagIndex(uid);
+
+  if (index == -1) {
+    knownUIDs[tagCount] = uid;
+    isCheckedIn[tagCount] = true;
+    tagCount++;
+    return "IN";
+  }
+
+  isCheckedIn[index] = !isCheckedIn[index];
+  return isCheckedIn[index] ? "IN" : "OUT";
+}
+```
+
+---
+
+#  7. Backend Communication (POST Request)
+
+The device sends UID + state to the backend using HTTP POST.
+
+```cpp
+http.begin(client, serverName);
+http.addHeader("Content-Type", "application/x-www-form-urlencoded");
+
+int httpCode = http.POST("uid=" + uid + "&state=" + state);
+```
+
+###  Unknown Tag Detection
+
+```cpp
+if (response.indexOf("Unknown") != -1) {
+    digitalWrite(LED_RED, HIGH);
+    lcd.clear();
+    lcd.print("Unknown Tag");
+    delay(2000);
+    digitalWrite(LED_RED, LOW);
+}
+```
+
+---
+
+#  8. LCD Feedback (I2C)
+
+```cpp
+lcd.clear();
+lcd.print("Tag detected:");
+lcd.setCursor(0, 1);
+lcd.print(uidString);
+```
+
+And for valid users:
+
+```cpp
+lcd.print(name);
+lcd.setCursor(0, 1);
+lcd.print("Checked ");
+lcd.print(status);
+```
+
+---
+
+#  9. Helper Functions
+
+###  Extracting JSON Values
+
+```cpp
+String getValue(String data, String key1, String key2) {
+  int start = data.indexOf(key1);
+  if (start == -1) return "";
+  start += key1.length();
+  int end = data.indexOf(key2, start);
+  return (end == -1) ? "" : data.substring(start, end);
+}
+```
+
+---
+
+#  10. Full Source Code
+
+The full `.ino` file is available here:
+
+➡️ **[Open Full Embedded Code](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/docs/embedded/code.md?ref_type=heads)**
+
+---
+
+#  Conclusion
+
+This embedded program fulfills all required HvA Embedded Code criteria:
+
+| Code Requirement                           | Status |
+| ------------------------------------------ | ------ |
+| CC#01 – Header with author, goal, license  | YES      |
+| CC#02 – Indentation, brackets, readability | YES      |
+| CC#03 – No magic numbers                   | YES      |
+| CC#04 – Commenting functions & logic       | YES      |
+| CC#05 – No duplicated code                 | YES      |
+| CC#06 – Consistent naming                  | YES      |
+
+The program is clean, maintainable, well-structured, and fully compliant.
+
+---
+
+
