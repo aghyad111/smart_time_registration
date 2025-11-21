@@ -1,4 +1,7 @@
 <?php
+// === Fix timestamp issue: Set PHP timezone to Amsterdam ===
+date_default_timezone_set('Europe/Amsterdam');
+
 header('Content-Type: application/json');
 
 // === Database connection ===
@@ -37,6 +40,7 @@ $tag_id = $tagData['tag_id'];
 $user_id = $tagData['user_id'];
 
 // === Insert check-in/out record ===
+// NOW() now uses the timezone defined above
 $stmt = $conn->prepare("INSERT INTO checkins (tag_id, user_id, status, timestamp) VALUES (?, ?, ?, NOW())");
 $stmt->bind_param("iis", $tag_id, $user_id, $state);
 
