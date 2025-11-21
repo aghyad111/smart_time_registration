@@ -1,10 +1,13 @@
 <?php
+// === Fix timestamp issue: Set PHP timezone to Amsterdam ===
+date_default_timezone_set('Europe/Amsterdam');
+
 header('Content-Type: application/json');
 
 // === Database connection ===
-$host = "localhost";
+$host = "mariadb"; // matches service name in docker-compose.yml
 $user = "root";
-$pass = "";
+$pass = "7YKyE8R2AhKzswfN";
 $dbname = "smart_time_registration";
 
 $conn = new mysqli($host, $user, $pass, $dbname);
@@ -37,6 +40,7 @@ $tag_id = $tagData['tag_id'];
 $user_id = $tagData['user_id'];
 
 // === Insert check-in/out record ===
+// NOW() now uses the timezone defined above
 $stmt = $conn->prepare("INSERT INTO checkins (tag_id, user_id, status, timestamp) VALUES (?, ?, ?, NOW())");
 $stmt->bind_param("iis", $tag_id, $user_id, $state);
 

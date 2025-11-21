@@ -9,7 +9,7 @@ The project consists of **10 weeks**, divided into:
 - **Weeks 7–9:** Sprint 2  
 - **Week 10:** Final submission  
 
-The **deadline for submission** is **17 December**.
+The **deadline for submission** is **19 December**.
 
 ---
 
