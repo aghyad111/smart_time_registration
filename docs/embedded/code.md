@@ -71,3 +71,74 @@ All Arduino pins and hardware settings use **constants**, not magic numbers.
 These constants improve readability, ensure maintainability, and align with CC#03.
 
 ---
+
+#  4. Setup Phase
+
+The `setup()` function initializes hardware, LCD, WiFiManager, RFID reader, the restart server endpoint, and displays status messages.
+
+###  WiFiManager Initialization
+
+```cpp
+WiFiManager wifiManager;
+if (!wifiManager.autoConnect("SmartTime_Config")) {
+    lcd.clear();
+    lcd.print("WiFi failed!");
+    delay(2000);
+    ESP.restart();
+}
+```
+
+This allows configuring Wi-Fi **without hardcoding SSID and password**.
+
+###  Restart HTTP Endpoint
+
+```cpp
+server.on("/restart", []() {
+    server.send(200, "text/plain", "Device restarting...");
+    lcd.clear();
+    lcd.print("Restarting...");
+    delay(1000);
+    ESP.restart();
+});
+```
+
+This aligns with the second requirement **EMBRQ#02 (device acts as server)**.
+
+---
+
+#  5. Main Loop
+
+The `loop()` contains:
+
+1. Handling incoming `/restart` requests
+2. Physical restart button check
+3. RFID reading
+4. Sending data to the backend
+5. LCD updates
+
+###  Physical Restart Button Logic
+
+```cpp
+if (digitalRead(BUTTON_PIN) == LOW) {
+    lcd.clear();
+    lcd.print("Restarting...");
+    delay(800);
+    ESP.restart();
+}
+```
+
+###  RFID Read 
+
+```cpp
+if (!mfrc522.PICC_IsNewCardPresent()) return;
+if (!mfrc522.PICC_ReadCardSerial()) return;
+
+String uidString = "";
+for (byte i = 0; i < mfrc522.uid.size; i++) {
+    uidString += (mfrc522.uid.uidByte[i] < 0x10 ? "0" : "");
+    uidString += String(mfrc522.uid.uidByte[i], HEX);
+}
+uidString.toUpperCase();
+```
+
+---
