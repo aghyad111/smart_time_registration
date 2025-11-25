@@ -1,4 +1,4 @@
-# # 📘 Technical Documentation — Smart Time Registration
+#  Technical Documentation — Smart Time Registration
 
 *By Aghyad Othman*
 
