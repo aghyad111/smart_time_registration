@@ -1,5 +1,5 @@
 
-# 🗄️ Database Documentation
+# Database Documentation
 
 This part explains how I designed and implemented the database for my Smart Time Registration project. The database is the center of the system because every check-in/out action from the WeMos is stored here, and the dashboard reads from this same database.
 
