@@ -302,6 +302,11 @@ table {
 
 ---
 
+## 3.4 Modern Web Standards Used
+
+For this project I made sure that the front-end follows modern web development standards. I did not use any outdated techniques or older libraries like jQuery. Instead, everything is built with clean ES6 JavaScript using `fetch()`, arrow functions, template literals, and modular logic. The styling is written using CSS variables, dark-mode data attributes, and Bootstrap 5 components, which are currently the common standards for responsive UI development. All scripts and styles are stored locally in my project structure, and the dashboard loads everything without using any external CDNs. This makes the code easier to maintain and closer to how professional web applications are developed today.
+
+
 # 4. How Everything Works Together
 
 ### 1 WeMos scans RFID → sends data to **post_data.php**
