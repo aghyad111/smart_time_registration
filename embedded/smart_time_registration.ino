@@ -1,5 +1,5 @@
 /*
-  Smart Time Registration – Full System (With Physical Restart Button)
+  Smart Time Registration – Full System (With Physical Restart Button + Blynk)
   --------------------------------------------------------------------
   - Reads RFID tag UID via RC522
   - Alternates between Checked IN / OUT
@@ -7,9 +7,18 @@
   - Displays user info or warnings on LCD
   - Red LED for unknown tags
   - Restart via:
-      ✔ Dashboard button (HTTP endpoint /restart)
-      ✔ Physical restart push button on D3
+      ✔ Dashboard button (/restart)
+      ✔ Physical restart button (D3)
+      ✔ Blynk mobile app button (V3)
 */
+
+// =================== BLYNK ===================
+#define BLYNK_TEMPLATE_ID "TMPL4VyYfuoFF"
+#define BLYNK_TEMPLATE_NAME "SmartTimeReg"
+#define BLYNK_AUTH_TOKEN "bcl45e0nuVJ3Z5pf9z0_qnpya9ZZ3T_1"
+
+#include <BlynkSimpleEsp8266.h>
+// =============================================
 
 #include <ESP8266WiFi.h>
 #include <WiFiManager.h>
@@ -58,8 +67,9 @@ void setup() {
   digitalWrite(LED_RED, LOW);
 
   // Restart button
-  pinMode(RESTART_BUTTON, INPUT_PULLUP);  // IMPORTANT
+  pinMode(RESTART_BUTTON, INPUT_PULLUP);
 
+  // LCD
   lcd.begin();
   lcd.backlight();
   lcd.clear();
@@ -80,17 +90,21 @@ void setup() {
 
   lcd.clear();
   lcd.print("WiFi Connected");
-  delay(1500);
+  delay(1200);
+
+  // =================== BLYNK CONNECT ===================
+  Blynk.config(BLYNK_AUTH_TOKEN);  
+  Blynk.connect(2000);  // Do not block boot if Blynk is offline
+  // ======================================================
 
   // === Restart endpoint (dashboard) ===
   server.on("/restart", []() {
     server.send(200, "text/plain", "Device restarting...");
     lcd.clear();
     lcd.print("Restarting...");
-    delay(1500);
+    delay(1000);
     ESP.restart();
   });
-
   server.begin();
 
   lcd.clear();
@@ -101,7 +115,8 @@ void setup() {
 // LOOP
 // ===================================================================
 void loop() {
-  server.handleClient();  // For dashboard restart
+  Blynk.run();           // <--- REQUIRED FOR BLYNK
+  server.handleClient(); // Dashboard restart
 
   // === PHYSICAL RESTART BUTTON ===
   if (digitalRead(RESTART_BUTTON) == LOW) {
@@ -127,14 +142,14 @@ void loop() {
   Serial.println(uidString);
 
   lcd.clear();
-  lcd.print("Tag detected:");
+  lcd.print("Tag:");
   lcd.setCursor(0, 1);
   lcd.print(uidString);
 
-  // IN / OUT
+  // IN / OUT logic
   String state = handleCheckInOut(uidString);
 
-  // Send to backend
+  // Send to backend + update Blynk
   sendToServer(uidString, state);
 
   mfrc522.PICC_HaltA();
@@ -168,10 +183,11 @@ int findTagIndex(String uid) {
 }
 
 // ===================================================================
-// SEND TO BACKEND
+// SEND TO BACKEND + SEND TO BLYNK
 // ===================================================================
 void sendToServer(String uid, String state) {
   if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("WiFi Error!");
     lcd.clear();
     lcd.print("WiFi Error!");
     return;
@@ -179,13 +195,28 @@ void sendToServer(String uid, String state) {
 
   WiFiClient client;
   HTTPClient http;
+
+  Serial.println("[HTTP] Connecting to backend...");
+  Serial.println(serverName);
+
   http.begin(client, serverName);
   http.addHeader("Content-Type", "application/x-www-form-urlencoded");
 
   String postData = "uid=" + uid + "&state=" + state;
-  int code = http.POST(postData);
+
+  Serial.print("[HTTP] POST data: ");
+  Serial.println(postData);
+
+  int httpResponseCode = http.POST(postData);
+
+  Serial.print("[HTTP] Response Code: ");
+  Serial.println(httpResponseCode);
+
   String response = http.getString();
 
+  Serial.print("[HTTP] Response: ");
+  Serial.println(response);
+  
   lcd.clear();
 
   // Unknown tag
@@ -194,6 +225,11 @@ void sendToServer(String uid, String state) {
     lcd.print("Unknown Tag!");
     lcd.setCursor(0, 1);
     lcd.print("Access Denied");
+
+    Blynk.virtualWrite(V0, uid);
+    Blynk.virtualWrite(V1, "UNKNOWN");
+    Blynk.virtualWrite(V2, "Unknown tag detected");
+
     delay(2000);
     digitalWrite(LED_RED, LOW);
     return;
@@ -203,6 +239,12 @@ void sendToServer(String uid, String state) {
   String name = getValue(response, "\"user\":\"", "\"");
   String status = getValue(response, "\"status\":\"", "\"");
 
+  Serial.print("Extracted name: ");
+  Serial.println(name);
+
+  Serial.print("Extracted status: ");
+  Serial.println(status);
+
   digitalWrite(LED_RED, LOW);
 
   lcd.print(name);
@@ -210,8 +252,14 @@ void sendToServer(String uid, String state) {
   lcd.print("Checked ");
   lcd.print(status);
 
+  Blynk.virtualWrite(V0, name);
+  Blynk.virtualWrite(V1, status);
+  String timeValue = getValue(response, "\"time\":\"", "\"");
+  Blynk.virtualWrite(V2,timeValue);
+
   delay(2000);
 }
+
 
 // ===================================================================
 // STRING HELPER
@@ -223,4 +271,17 @@ String getValue(String data, String key1, String key2) {
   int end = data.indexOf(key2, start);
   if (end == -1) return "";
   return data.substring(start, end);
+}
+
+// ===================================================================
+// BLYNK RESTART BUTTON (V3)
+// ===================================================================
+BLYNK_WRITE(V3) {
+  int v = param.asInt();
+  if (v == 1) {
+    lcd.clear();
+    lcd.print("Restarting...");
+    delay(1000);
+    ESP.restart();
+  }
 }
