@@ -19,7 +19,7 @@ The diagram also illustrates power (Vcc) and ground (GND) connections, using a c
 ### 📷 Wiring Diagram  
 
 
-![Wiring Diagram – Smart Time Registration](../assets/wiring_diagram.JPG)
+![Wiring Diagram – Smart Time Registration](../assets/Wiring_diagram_v3.JPG)
 
 
 
