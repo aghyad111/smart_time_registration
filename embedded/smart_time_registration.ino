@@ -1,18 +1,20 @@
 /*
-  Smart Time Registration – Full System (With Direct Restart Server)
-  -------------------------------------------------------------------
+  Smart Time Registration – Full System (With Physical Restart Button)
+  --------------------------------------------------------------------
   - Reads RFID tag UID via RC522
   - Alternates between Checked IN / OUT
   - Sends UID + state to backend
   - Displays user info or warnings on LCD
   - Red LED for unknown tags
-  - NEW: Restart handled DIRECTLY by WeMos via /restart route
+  - Restart via:
+      ✔ Dashboard button (HTTP endpoint /restart)
+      ✔ Physical restart push button on D3
 */
 
 #include <ESP8266WiFi.h>
 #include <WiFiManager.h>
 #include <ESP8266HTTPClient.h>
-#include <ESP8266WebServer.h>   // NEW for restart server
+#include <ESP8266WebServer.h>
 #include <SPI.h>
 #include <MFRC522.h>
 #include <Wire.h>
@@ -21,7 +23,7 @@
 // === Mini Web Server for Restart Feature ===
 ESP8266WebServer server(80);
 
-// === LCD settings (I2C) ===
+// === LCD (I2C) ===
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 // === RC522 Pins (WeMos D1 Mini) ===
@@ -30,7 +32,10 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);
 MFRC522 mfrc522(SS_PIN, RST_PIN);
 
 // === LED pin ===
-#define LED_RED D3
+#define LED_RED D4
+
+// === Physical Restart Button ===
+#define RESTART_BUTTON D3   // Button between D3 and GND
 
 // === Tracking Scanned Tags ===
 String knownUIDs[10];
@@ -38,7 +43,7 @@ bool isCheckedIn[10];
 int tagCount = 0;
 
 // === Backend URL ===
-const char* serverName  = "http://192.168.1.16/backend/post_data.php";
+const char* serverName = "http://192.168.1.16/backend/post_data.php";
 
 // ===================================================================
 // SETUP
@@ -48,8 +53,12 @@ void setup() {
   SPI.begin();
   mfrc522.PCD_Init();
 
+  // LED
   pinMode(LED_RED, OUTPUT);
   digitalWrite(LED_RED, LOW);
+
+  // Restart button
+  pinMode(RESTART_BUTTON, INPUT_PULLUP);  // IMPORTANT
 
   lcd.begin();
   lcd.backlight();
@@ -60,38 +69,29 @@ void setup() {
   lcd.print("Initializing...");
   delay(1500);
 
-  // === WiFi Manager ===
+  // WiFi Manager
   WiFiManager wifiManager;
   if (!wifiManager.autoConnect("SmartTime_Config")) {
-    Serial.println("⚠️ WiFi fail → Restart");
     lcd.clear();
     lcd.print("WiFi failed!");
     delay(2000);
     ESP.restart();
   }
 
-  Serial.println("WiFi OK");
-  Serial.print("IP: ");
-  Serial.println(WiFi.localIP());
-
   lcd.clear();
-  lcd.print("WiFi Connected!");
-  lcd.setCursor(0, 1);
-  lcd.print("Ready to scan...");
+  lcd.print("WiFi Connected");
   delay(1500);
 
-  // === Restart endpoint ===
+  // === Restart endpoint (dashboard) ===
   server.on("/restart", []() {
-    Serial.println("🔄 Restart requested via dashboard");
     server.send(200, "text/plain", "Device restarting...");
     lcd.clear();
     lcd.print("Restarting...");
-    delay(2000);
+    delay(1500);
     ESP.restart();
   });
 
   server.begin();
-  Serial.println("Restart server ready");
 
   lcd.clear();
   lcd.print("Scan RFID Tag...");
@@ -101,7 +101,15 @@ void setup() {
 // LOOP
 // ===================================================================
 void loop() {
-  server.handleClient();   // IMPORTANT for restart endpoint
+  server.handleClient();  // For dashboard restart
+
+  // === PHYSICAL RESTART BUTTON ===
+  if (digitalRead(RESTART_BUTTON) == LOW) {
+    lcd.clear();
+    lcd.print("Restarting...");
+    delay(500);
+    ESP.restart();
+  }
 
   // RFID handling
   if (!mfrc522.PICC_IsNewCardPresent()) return;
@@ -110,13 +118,12 @@ void loop() {
   // Read UID
   String uidString = "";
   for (byte i = 0; i < mfrc522.uid.size; i++) {
-    uidString += String(mfrc522.uid.uidByte[i] < 0x10 ? "0" : "");
+    if (mfrc522.uid.uidByte[i] < 0x10) uidString += "0";
     uidString += String(mfrc522.uid.uidByte[i], HEX);
   }
   uidString.toUpperCase();
 
-  Serial.println();
-  Serial.print("🪪 UID: ");
+  Serial.print("UID: ");
   Serial.println(uidString);
 
   lcd.clear();
@@ -131,32 +138,26 @@ void loop() {
   sendToServer(uidString, state);
 
   mfrc522.PICC_HaltA();
-  delay(3000);
+  delay(2000);
   lcd.clear();
   lcd.print("Scan next tag...");
 }
 
 // ===================================================================
-// HANDLE CHECK-IN / OUT
+// CHECK-IN / OUT LOGIC
 // ===================================================================
 String handleCheckInOut(String uid) {
   int index = findTagIndex(uid);
-  String state;
 
   if (index == -1) {
     knownUIDs[tagCount] = uid;
     isCheckedIn[tagCount] = true;
     tagCount++;
-    state = "IN";
-    Serial.println("New tag → IN");
-  } else {
-    isCheckedIn[index] = !isCheckedIn[index];
-    state = isCheckedIn[index] ? "IN" : "OUT";
-    Serial.print("User checked ");
-    Serial.println(state);
+    return "IN";
   }
 
-  return state;
+  isCheckedIn[index] = !isCheckedIn[index];
+  return isCheckedIn[index] ? "IN" : "OUT";
 }
 
 int findTagIndex(String uid) {
@@ -171,7 +172,6 @@ int findTagIndex(String uid) {
 // ===================================================================
 void sendToServer(String uid, String state) {
   if (WiFi.status() != WL_CONNECTED) {
-    Serial.println("WiFi lost");
     lcd.clear();
     lcd.print("WiFi Error!");
     return;
@@ -179,48 +179,38 @@ void sendToServer(String uid, String state) {
 
   WiFiClient client;
   HTTPClient http;
-
   http.begin(client, serverName);
   http.addHeader("Content-Type", "application/x-www-form-urlencoded");
 
   String postData = "uid=" + uid + "&state=" + state;
-  int httpResponseCode = http.POST(postData);
+  int code = http.POST(postData);
+  String response = http.getString();
 
   lcd.clear();
 
-  if (httpResponseCode > 0) {
-    String response = http.getString();
-    Serial.print("Response: ");
-    Serial.println(response);
-
-    if (response.indexOf("Unknown") != -1) {
-      digitalWrite(LED_RED, HIGH);
-      lcd.print("Unknown Tag!");
-      lcd.setCursor(0, 1);
-      lcd.print("Access Denied");
-      delay(3000);
-      digitalWrite(LED_RED, LOW);
-      lcd.clear();
-      lcd.print("Scan next tag...");
-    } else {
-      digitalWrite(LED_RED, LOW);
-
-      String name = getValue(response, "\"user\":\"", "\"");
-      String status = getValue(response, "\"status\":\"", "\"");
-
-      lcd.print(name);
-      lcd.setCursor(0, 1);
-      lcd.print("Checked ");
-      lcd.print(status);
-    }
-
-  } else {
-    Serial.print("POST ERROR: ");
-    Serial.println(httpResponseCode);
-    lcd.print("Server Error!");
+  // Unknown tag
+  if (response.indexOf("Unknown RFID tag") != -1) {
+    digitalWrite(LED_RED, HIGH);
+    lcd.print("Unknown Tag!");
+    lcd.setCursor(0, 1);
+    lcd.print("Access Denied");
+    delay(2000);
+    digitalWrite(LED_RED, LOW);
+    return;
   }
 
-  http.end();
+  // Known tag
+  String name = getValue(response, "\"user\":\"", "\"");
+  String status = getValue(response, "\"status\":\"", "\"");
+
+  digitalWrite(LED_RED, LOW);
+
+  lcd.print(name);
+  lcd.setCursor(0, 1);
+  lcd.print("Checked ");
+  lcd.print(status);
+
+  delay(2000);
 }
 
 // ===================================================================
