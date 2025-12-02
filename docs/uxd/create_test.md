@@ -240,15 +240,88 @@ Testing time per participant: **~20 minutes**
 ### **Satisfaction**
 
 * Average rating: **4.4 / 5**
+
 * Feedback:
 
-  * “LCD looks clean”
-  * “RFID window is well placed”
-  * “UID login is clear”
-  * Suggested bigger instructions text
+    * “LCD looks clean”
+    * “RFID window is well placed”
+    * “UID login is clear”
+    * Suggested bigger instructions text
 
   Above the required threshold of 4
 → satisfaction criteria met.
+
+---
+
+
+## ** 2.4 Individual Test Results**
+
+The results of each test participant are listed separately below. Each table shows:
+ task completion,
+ errors,
+ time,
+ satisfaction score,
+ individual feedback.
+
+---
+
+## ** Rawan (University student, basic tech skills)**
+
+| Metric             | Result                                                                            |
+| ------------------ | --------------------------------------------------------------------------------- |
+| Task Completion    | ✅ 100% completed                                                                  |
+| Errors             | None                                                                              |
+| Completion Time    | 1 min 20 sec                                                                      |
+| Satisfaction Score | ⭐⭐⭐⭐☆ (4/5)                                                                       |
+| Feedback           | “Dashboard is clear. I like the live update. Would be nice to have bigger fonts.” |
+
+---
+
+## ** Omar (High school student, advanced tech skills)**
+
+| Metric             | Result                                                     |
+| ------------------ | ---------------------------------------------------------- |
+| Task Completion    | ✅ completed with minor confusion                           |
+| Errors             | Misunderstood alert message once                           |
+| Completion Time    | 1 min 10 sec                                               |
+| Satisfaction Score | ⭐⭐⭐⭐☆ (4/5)                                                |
+| Feedback           | “Very easy to use, but alerts should pop up more clearly.” |
+
+---
+
+## ** Douwe (Restaurant manager, basic tech skills)**
+
+| Metric             | Result                                         |
+| ------------------ | ---------------------------------------------- |
+| Task Completion    | ⚠️ completed but needed clarification          |
+| Errors             | Struggled to find historical data              |
+| Completion Time    | 2 min 05 sec                                   |
+| Satisfaction Score | ⭐⭐⭐⭐☆ (4/5)                                    |
+| Feedback           | “Good layout, but graphs need clearer labels.” |
+
+---
+
+## ** Orwa (High school student, average tech skills)**
+
+| Metric             | Result                                                  |
+| ------------------ | ------------------------------------------------------- |
+| Task Completion    | ⚠️ completed with guidance                              |
+| Errors             | Needed help to navigate to history view                 |
+| Completion Time    | 1 min 50 sec                                            |
+| Satisfaction Score | ⭐⭐⭐☆☆ (3.5/5)                                           |
+| Feedback           | “Navigation is fine, but I want icons instead of text.” |
+
+---
+
+## ** Dennis (School teacher, average tech skills)**
+
+| Metric             | Result                                               |
+| ------------------ | ---------------------------------------------------- |
+| Task Completion    | ✅ completed smoothly                                 |
+| Errors             | None                                                 |
+| Completion Time    | 1 min 15 sec                                         |
+| Satisfaction Score | ⭐⭐⭐⭐⭐ (5/5)                                          |
+| Feedback           | “Very intuitive system, I like the clean dashboard.” |
 
 ---
 
