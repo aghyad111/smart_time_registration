@@ -159,7 +159,7 @@ The HTML file creates:
 ###  Snippet: Restart device button
 
 ```html
-<button id="restartDevice" class="btn btn-danger btn-sm">🔄 Restart Device</button>
+<button id="restartDevice" class="btn btn-danger btn-sm">Restart Device</button>
 ```
 
 ---
@@ -194,6 +194,7 @@ The HTML file creates:
 ---
 
 # **3.2 script.js – Main Logic**
+
 
 This file handles:
 
@@ -261,6 +262,115 @@ fetch("http://192.168.1.133/restart?ts=" + Date.now(), {
 ```
 
 ---
+
+
+## **3.2.1 UID Login System**
+
+After improving the security and user-friendliness of the dashboard, I added a **login system based on RFID UID codes**.
+This means the dashboard now works like this:
+
+* **Normal users** only see **their own check-in/out history**
+* **Admin user** (Aghyad Othman) can see **the full dashboard**, including:
+
+  * all employees
+  * filters
+  * statistics
+  * the bar chart
+  * full tables
+
+To make this work, I added new logic in **script.js** and updated **get_data.php** so that UID and admin flags are included in the JSON response.
+
+---
+
+### **Snippet: Showing the login modal**
+
+```javascript
+document.getElementById("uidSubmit").addEventListener("click", async () => {
+  const uid = document.getElementById("uidInput").value.trim().toUpperCase();
+  if (!uid) return showUIDError("UID is required");
+
+  await loadData(); 
+  const user = allLatest.find(u => u.uid && u.uid.toUpperCase() === uid);
+
+  if (!user) {
+    showUIDError(" Unknown UID");
+    return;
+  }
+
+  loggedInUserId = user.user_id;
+  loggedInUserName = user.name;
+  isAdmin = (user.is_admin == 1);
+
+  document.getElementById("uidModal").classList.add("d-none");
+
+  if (isAdmin) showAdminDashboard();
+  else showUserDashboard();
+});
+```
+
+This code checks the UID and decides whether the user gets admin access or personal access.
+
+---
+
+### **Snippet: Dashboard for normal users**
+
+```javascript
+function showUserDashboard() {
+  document.querySelector("#employeeTable").closest(".card").classList.add("d-none");
+  document.getElementById("stats-cards").classList.add("d-none");
+  document.getElementById("searchInput").classList.add("d-none");
+  document.getElementById("statusFilter").classList.add("d-none");
+  document.getElementById("checkinChart").closest(".card").classList.add("d-none");
+
+  document.getElementById("historyCard").classList.remove("d-none");
+
+  const userRecords = allHistory.filter(r => r.user_id === loggedInUserId);
+  // Render only this user's records
+}
+```
+
+This hides all admin features and shows only the logged-in user’s own history.
+
+---
+
+### **Snippet: Dashboard for admin users**
+
+```javascript
+function showAdminDashboard() {
+  document.querySelector("#employeeTable").closest(".card").classList.remove("d-none");
+  document.getElementById("stats-cards").classList.remove("d-none");
+  document.getElementById("searchInput").classList.remove("d-none");
+  document.getElementById("statusFilter").classList.remove("d-none");
+  document.getElementById("checkinChart").closest(".card").classList.remove("d-none");
+
+  renderMainTable(allLatest);
+  updateStats();
+  updateChart();
+}
+```
+
+Admins get full access to the system.
+
+---
+
+### **Snippet: JSON structure now includes UID + admin flag**
+
+```javascript
+// From get_data.php
+{
+  "user_id": 1,
+  "name": "Aghyad Othman",
+  "uid": "D3A61632",
+  "is_admin": 1,
+  "status": "IN",
+  "timestamp": "2025-12-01 10:15:00"
+}
+```
+
+This allows the frontend to authenticate the user correctly.
+
+---
+
 
 # **3.3 style.css – Styling + Dark Mode**
 
