@@ -27,7 +27,7 @@ The backend contains two main files:
 
 ---
 
-## **2.1 post_data.php – Insert Check-in/Check-out Scans**
+## 2.1 post_data.php – Insert Check-in/Check-out Scans
 
 This file receives:
 
@@ -36,7 +36,7 @@ This file receives:
 
 Then it checks if the tag exists and inserts a new scan.
 
-### Snippet: Fixing the timestamp issue
+### *Snippet: Fixing the timestamp issue*
 
 ```php
 date_default_timezone_set('Europe/Amsterdam');
@@ -46,7 +46,7 @@ This was needed to correct the 1-hour delay in timestamps.
 
 ---
 
-### Snippet: Receiving data from the WeMos
+### *Snippet: Receiving data from the WeMos*
 
 ```php
 $uid = $_POST['uid'] ?? '';
@@ -60,7 +60,7 @@ if ($uid === '' || $state === '') {
 
 ---
 
-### Snippet: Finding the RFID tag in the database
+### *Snippet: Finding the RFID tag in the database*
 
 ```php
 $stmt = $conn->prepare("SELECT tag_id, user_id FROM rfid_tags WHERE uid = ?");
@@ -70,7 +70,7 @@ $stmt->execute();
 
 ---
 
-### Snippet: Storing the scan
+### *Snippet: Storing the scan*
 
 ```php
 $stmt = $conn->prepare(
@@ -82,7 +82,7 @@ $stmt->execute();
 
 ---
 
-### Snippet: Backend JSON response
+### *Snippet: Backend JSON response*
 
 ```php
 echo json_encode([
@@ -94,7 +94,7 @@ echo json_encode([
 
 ---
 
-## **2.2 get_data.php — Returning Dashboard Data**
+## 2.2 get_data.php — Returning Dashboard Data
 
 This endpoint returns:
 
@@ -104,7 +104,7 @@ This endpoint returns:
 
 ---
 
-### Snippet: Query for latest state
+### *Snippet: Query for latest state*
 
 ```php
 SELECT u.user_id, u.name, c.status, c.timestamp
@@ -116,7 +116,7 @@ ORDER BY u.name ASC;
 
 ---
 
-### Snippet: Query for full history
+### *Snippet: Query for full history*
 
 ```php
 SELECT c.id AS record_id, u.user_id, u.name, c.status, c.timestamp
@@ -127,7 +127,7 @@ ORDER BY c.timestamp DESC;
 
 ---
 
-### Snippet: JSON output
+### *Snippet: JSON output*
 
 ```php
 echo json_encode([
@@ -143,7 +143,7 @@ echo json_encode([
 
 ---
 
-# **3.1 index.html – Structure of the Dashboard**
+## 3.1 index.html – Structure of the Dashboard
 
 The HTML file creates:
 
@@ -156,7 +156,7 @@ The HTML file creates:
 
 ---
 
-###  Snippet: Restart device button
+###  *Snippet: Restart device button*
 
 ```html
 <button id="restartDevice" class="btn btn-danger btn-sm">Restart Device</button>
@@ -164,7 +164,7 @@ The HTML file creates:
 
 ---
 
-###  Snippet: Table for live status
+###  *Snippet: Table for live status*
 
 ```html
 <table class="table" id="employeeTable">
@@ -182,7 +182,7 @@ The HTML file creates:
 
 ---
 
-###  Snippet: Chart container
+###  *Snippet: Chart container*
 
 ```html
 <div class="card">
@@ -193,7 +193,7 @@ The HTML file creates:
 
 ---
 
-# **3.2 script.js – Main Logic**
+## 3.2 script.js – Main Logic
 
 
 This file handles:
@@ -207,7 +207,7 @@ This file handles:
 
 ---
 
-###  Snippet: Fetching data every 5 seconds
+###  *Snippet: Fetching data every 5 seconds*
 
 ```javascript
 setInterval(() => {
@@ -217,7 +217,7 @@ setInterval(() => {
 
 ---
 
-###  Snippet: Rendering the main table
+###  *Snippet: Rendering the main table*
 
 ```javascript
 row.innerHTML = `
@@ -230,7 +230,7 @@ row.innerHTML = `
 
 ---
 
-###  Snippet: Showing full history
+###  *Snippet: Showing full history*
 
 ```javascript
 const records = allHistory.filter(r => r.user_id === userId);
@@ -238,7 +238,7 @@ const records = allHistory.filter(r => r.user_id === userId);
 
 ---
 
-###  Snippet: Chart.js
+###  *Snippet: Chart.js*
 
 ```javascript
 chart = new Chart(ctx, {
@@ -252,7 +252,7 @@ chart = new Chart(ctx, {
 
 ---
 
-###  Snippet: Restart device from dashboard
+###  *Snippet: Restart device from dashboard*
 
 ```javascript
 fetch("http://192.168.1.133/restart?ts=" + Date.now(), {
@@ -264,7 +264,7 @@ fetch("http://192.168.1.133/restart?ts=" + Date.now(), {
 ---
 
 
-## **3.2.1 UID Login System**
+### 3.2.1 UID Login System
 
 After improving the security and user-friendliness of the dashboard, I added a **login system based on RFID UID codes**.
 This means the dashboard now works like this:
@@ -282,7 +282,7 @@ To make this work, I added new logic in **script.js** and updated **get_data.php
 
 ---
 
-### **Snippet: Showing the login modal**
+### *Snippet: Showing the login modal*
 
 ```javascript
 document.getElementById("uidSubmit").addEventListener("click", async () => {
@@ -312,7 +312,7 @@ This code checks the UID and decides whether the user gets admin access or perso
 
 ---
 
-### **Snippet: Dashboard for normal users**
+### *Snippet: Dashboard for normal users*
 
 ```javascript
 function showUserDashboard() {
@@ -333,7 +333,7 @@ This hides all admin features and shows only the logged-in user’s own history.
 
 ---
 
-### **Snippet: Dashboard for admin users**
+### *Snippet: Dashboard for admin users*
 
 ```javascript
 function showAdminDashboard() {
@@ -353,7 +353,7 @@ Admins get full access to the system.
 
 ---
 
-### **Snippet: JSON structure now includes UID + admin flag**
+### *Snippet: JSON structure now includes UID + admin flag*
 
 ```javascript
 // From get_data.php
@@ -372,11 +372,11 @@ This allows the frontend to authenticate the user correctly.
 ---
 
 
-# **3.3 style.css – Styling + Dark Mode**
+### 3.3 style.css – Styling + Dark Mode
 
 ---
 
-###  Snippet: Light & dark color variables
+###  *Snippet: Light & dark color variables*
 
 ```css
 :root {
@@ -392,7 +392,7 @@ This allows the frontend to authenticate the user correctly.
 
 ---
 
-###  Snippet: Table styling
+###  *Snippet: Table styling*
 
 ```css
 table {
@@ -403,7 +403,7 @@ table {
 
 ---
 
-###  Snippet: Status colors
+###  *Snippet: Status colors*
 
 ```css
 .status-IN { color: #2e7d32; font-weight: bold; }
@@ -412,7 +412,7 @@ table {
 
 ---
 
-## 3.4 Modern Web Standards Used
+### 3.4 Modern Web Standards Used
 
 For this project I made sure that the front-end follows modern web development standards. I did not use any outdated techniques or older libraries like jQuery. Instead, everything is built with clean ES6 JavaScript using `fetch()`, arrow functions, template literals, and modular logic. The styling is written using CSS variables, dark-mode data attributes, and Bootstrap 5 components, which are currently the common standards for responsive UI development. All scripts and styles are stored locally in my project structure, and the dashboard loads everything without using any external CDNs. This makes the code easier to maintain and closer to how professional web applications are developed today.
 
