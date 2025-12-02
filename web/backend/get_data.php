@@ -11,15 +11,18 @@ if ($conn->connect_error) {
     die(json_encode(["success" => false, "message" => "DB connection failed: " . $conn->connect_error]));
 }
 
-// === Latest record per employee ===
+// === Latest record per employee (now includes UID) ===
 $query_latest = "
     SELECT 
         u.user_id,
         u.name,
+        t.uid,
+        u.is_admin,
         c.status,
         c.timestamp
     FROM checkins c
     JOIN users u ON c.user_id = u.user_id
+    JOIN rfid_tags t ON t.user_id = u.user_id
     WHERE c.id IN (
         SELECT MAX(id) FROM checkins GROUP BY user_id
     )
@@ -34,16 +37,19 @@ if ($result_latest) {
     }
 }
 
-// === Full history (for detail view) ===
+// === Full history (now includes UID) ===
 $query_history = "
     SELECT 
         c.id AS record_id,
         u.user_id,
         u.name,
+        t.uid,
+        u.is_admin,
         c.status,
         c.timestamp
     FROM checkins c
     JOIN users u ON c.user_id = u.user_id
+    JOIN rfid_tags t ON t.user_id = u.user_id
     ORDER BY c.timestamp DESC
 ";
 
