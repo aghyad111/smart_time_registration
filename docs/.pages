@@ -3,6 +3,7 @@ nav:
     - 📦 System Architecture: system_architecture
     - ♟️ Learning journal: journal
     - 🗓️ Collaboration Agreement: collaboration_agreement
+    - 📅 Project Planning: project_planning  
     - 🧰 Embedded:
       - Requirements: embedded/requirements
       - Technical documentation: embedded/technical_documentation
@@ -16,3 +17,6 @@ nav:
       - Concept & Design: uxd/concept_design
       - Create & Test: uxd/create_test
       - Conclude & Reflect: uxd/conclude_reflect
+    - 🧪 Research to Market:     
+      - Research to Market: research_to_market
+      - Implementation: research_to_market_implementation

@@ -1,6 +1,6 @@
-# 📅 Project Planning – Smart Time Registration
+#  Project Planning – Smart Time Registration
 
-## 🧩 Overview
+##  Overview
 The **Smart Time Registration** project is planned out over **10 weeks**. It starts with getting ready for the project, then two main sprints, and wraps up with testing and documentation.
 
 This plan makes sure every step, from the start to the finish, is clear, easy to follow, and matches what we need to get done.
@@ -9,7 +9,7 @@ Each week has tech goals, documentation tasks, and time to think about how it’
 
 ---
 
-## 🗓️ Week-by-Week Plan
+##  Week-by-Week Plan
 
 ### **Weeks 1–3: Getting Ready for the Sprint**
 **Goal:** Figure out the project layout, what tools we’ll use, and what the system needs.
@@ -78,7 +78,7 @@ Each week has tech goals, documentation tasks, and time to think about how it’
 
 ---
 
-## 🧭 Quick Timeline
+##  Quick Timeline
 
 | Phase | Weeks | What We're Doing | What You'll Turn In |
 |-------|--------|--------|------------------|
@@ -89,7 +89,7 @@ Each week has tech goals, documentation tasks, and time to think about how it’
 
 ---
 
-## 🛠️ Tools and Platforms
+##  Tools and Platforms
 - **Hardware:** WeMos D1 Mini, RC522 RFID Reader, RFID tags, LCD Screen, LED
-- **Software:** Visual Studio Code, XAMPP (PHP ; MySQL), GitLab, MkDocs
+- **Software:** Visual Studio Code, Docker (PHP ; MySQL), GitLab, MkDocs
 - **How We Work:** Sprint-based, saving changes daily, Definition of Done for each thing to turn in

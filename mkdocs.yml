@@ -31,6 +31,4 @@ markdown_extensions:
     - pymdownx.snippets
     - pymdownx.superfences
 
-nav:
-- Collaboration Agreement: collaboration_agreement.md
 
