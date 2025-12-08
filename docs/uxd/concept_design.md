@@ -143,7 +143,7 @@ These settings produce a strong and neat print without wasting material.
 
 * **Screenshot of the Slicing Preview (Layer View)**
 
-[Ultimaker Design Preview Video](../assets/UM2C_ux_design_v3%20-%20UltiMaker%20Cura%202025-12-01%2023-17-58.mp4)
+[Ultimaker Design Preview Video](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
 
 
 * **Screenshot of the Full 3D Model Placed on the Build Plate**
@@ -218,17 +218,25 @@ All design files are included and linked:
 * **Tinkercad .STL file** (enclosure)
   **STL file:**
     
-  [Download ux_design_v3.stl](../assets/ux_design_v3.stl)
+  [Download ux_design_push_button.stl](../assets/ux_design_push_button.stl)
+  [Download ux_design_cover_v2.stl](../assets/design_cover_v2.stl)
+
 
   **Tinkercad screenshot:**  
 
   ![Design(no enclosure) Screenshot](../assets/ux_design_no_enclosure.JPG)
 
   ![Design Screenshot](../assets/ux_design_v3.JPG)
+  
+  ![Design Screenshot](../assets/ux_design_v3_cover.JPG)
+
 
 * **Ultimaker Cura project (.3mf)**
 
   ![Design Screenshot](../assets/ultimaker_screenshot.JPG)
+  
+  ![Design Screenshot](../assets/ultimaker_screenshot_cover.JPG)
+
 
 
 * **Photos of the printed case** 
