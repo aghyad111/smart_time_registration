@@ -141,9 +141,13 @@ All required files are included in the repository:
 
  ![Design Screenshot](../assets/ultimaker_screenshot.JPG)
 
- [Download ux_design_v3.stl](../assets/ux_design_v3.stl)
+ ![Design Screenshot](../assets/ultimaker_screenshot_cover.JPG)
 
- [Ultimaker Design Preview Video](../assets/UM2C_ux_design_v3%20-%20UltiMaker%20Cura%202025-12-01%2023-17-58.mp4)
+ [Download ux_design_v3.stl](../assets/ux_design_push_button.stl)
+
+ [Download ux_design_v3.stl](../assets/design_cover_v2.stl)
+
+ [Ultimaker Design Preview Video](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
 
 
 
