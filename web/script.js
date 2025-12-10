@@ -28,7 +28,7 @@ async function loadData() {
 
 // Run on page load
 document.addEventListener("DOMContentLoaded", async () => {
-  await loadData();   // first load before login
+  await loadData();
   initTheme();
 });
 
@@ -40,9 +40,8 @@ document.getElementById("uidSubmit").addEventListener("click", async () => {
 
   if (!uid) return showUIDError("UID is required");
 
-  await loadData();   // reload before checking UID
+  await loadData();
 
-  // Find user by UID
   const user = allLatest.find(u => u.uid && u.uid.toUpperCase() === uid);
 
   if (!user) {
@@ -50,7 +49,6 @@ document.getElementById("uidSubmit").addEventListener("click", async () => {
     return;
   }
 
-  // Success
   loggedInUserId = user.user_id;
   loggedInUserName = user.name;
   loggedInUID = uid;
@@ -72,18 +70,14 @@ function showUIDError(msg) {
 }
 
 // ===============================
-//  USER DASHBOARD (Only his data)
+//  USER DASHBOARD
 // ===============================
 function showUserDashboard() {
-
-  // Hide public dashboard items
   document.querySelector("#employeeTable").closest(".card").classList.add("d-none");
   document.getElementById("stats-cards").classList.add("d-none");
-  document.getElementById("searchInput").classList.add("d-none");
-  document.getElementById("statusFilter").classList.add("d-none");
-  document.getElementById("checkinChart").closest(".card").classList.add("d-none");
+  document.getElementById("filtersRow").classList.add("d-none");
+  document.getElementById("chartCard").classList.add("d-none");
 
-  // Show history card only
   document.getElementById("historyCard").classList.remove("d-none");
 
   const tbody = document.querySelector("#historyTable tbody");
@@ -109,18 +103,38 @@ function showUserDashboard() {
 //  ADMIN DASHBOARD
 // ===============================
 function showAdminDashboard() {
-
   document.querySelector("#employeeTable").closest(".card").classList.remove("d-none");
   document.getElementById("stats-cards").classList.remove("d-none");
-  document.getElementById("searchInput").classList.remove("d-none");
-  document.getElementById("statusFilter").classList.remove("d-none");
-  document.getElementById("checkinChart").closest(".card").classList.remove("d-none");
-
+  document.getElementById("filtersRow").classList.remove("d-none");
   document.getElementById("historyCard").classList.add("d-none");
+  document.getElementById("chartCard").classList.remove("d-none");
 
-  renderMainTable(allLatest);
+  applyFilters();   // <— always use filtered data
   updateStats();
   updateChart();
+}
+
+// ===============================
+// Search + Status Filter
+// ===============================
+function applyFilters() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const status = document.getElementById("statusFilter").value;
+
+  let filtered = allLatest;
+
+  if (search) {
+    filtered = filtered.filter(e =>
+      e.name.toLowerCase().includes(search) ||
+      String(e.user_id).includes(search)
+    );
+  }
+
+  if (status !== "ALL") {
+    filtered = filtered.filter(e => e.status === status);
+  }
+
+  renderMainTable(filtered);
 }
 
 // ===============================
@@ -166,6 +180,9 @@ function updateStats() {
 function updateChart() {
   const ctx = document.getElementById("checkinChart");
 
+  const inCount = allLatest.filter(e => e.status === "IN").length;
+  const outCount = allLatest.filter(e => e.status === "OUT").length;
+
   if (!chart) {
     chart = new Chart(ctx, {
       type: "bar",
@@ -173,19 +190,13 @@ function updateChart() {
         labels: ["Checked IN", "Checked OUT"],
         datasets: [{
           label: "Employees",
-          data: [
-            allLatest.filter(e => e.status === "IN").length,
-            allLatest.filter(e => e.status === "OUT").length
-          ],
+          data: [inCount, outCount],
           backgroundColor: ["green", "red"],
         }]
       }
     });
   } else {
-    chart.data.datasets[0].data = [
-      allLatest.filter(e => e.status === "IN").length,
-      allLatest.filter(e => e.status === "OUT").length
-    ];
+    chart.data.datasets[0].data = [inCount, outCount];
     chart.update();
   }
 }
@@ -199,7 +210,9 @@ setInterval(async () => {
   await loadData();
 
   if (isAdmin) {
-    showAdminDashboard();
+    updateStats();
+    updateChart();
+    applyFilters();   // <— KEEP FILTERS ALWAYS ACTIVE
   } else {
     showUserDashboard();
   }
