@@ -1,4 +1,11 @@
 /*
+  Author: Aghyad Othman
+  Student Number: 500833939
+  File: smart_time_registration.ino
+  Project: Smart Time Registration (IoT Minor)
+  Goal: Program for RFID-based time registration using ESP8266, RC522, LCD, Blynk, HTTP backend, and restart controls
+  License: MIT License
+
   Smart Time Registration – Full System (With Physical Restart Button + Blynk)
   --------------------------------------------------------------------
   - Reads RFID tag UID via RC522
@@ -11,6 +18,19 @@
       ✔ Physical restart button (D3)
       ✔ Blynk mobile app button (V3)
 */
+
+// ==================================================
+// CONSTANTS
+// ==================================================
+#define STARTUP_DELAY        1500
+#define WIFI_FAIL_DELAY      2000
+#define WIFI_SUCCESS_DELAY   1200
+#define UNKNOWN_TAG_DELAY    2000
+#define RESTART_DELAY        500
+#define ARRAY_SIZE           10
+
+#define LCD_ORG_X            0
+#define LCD_ORG_Y            0
 
 // =================== BLYNK ===================
 #define BLYNK_TEMPLATE_ID "TMPL4VyYfuoFF"
@@ -47,8 +67,8 @@ MFRC522 mfrc522(SS_PIN, RST_PIN);
 #define RESTART_BUTTON D3   // Button between D3 and GND
 
 // === Tracking Scanned Tags ===
-String knownUIDs[10];
-bool isCheckedIn[10];
+String knownUIDs[ARRAY_SIZE];
+bool isCheckedIn[ARRAY_SIZE];
 int tagCount = 0;
 
 // === Backend URL ===
@@ -69,32 +89,32 @@ void setup() {
   // Restart button
   pinMode(RESTART_BUTTON, INPUT_PULLUP);
 
-  // LCD
+  // LCD init
   lcd.begin();
   lcd.backlight();
   lcd.clear();
-  lcd.setCursor(0, 0);
+  lcd.setCursor(LCD_ORG_X, LCD_ORG_Y);
   lcd.print("Smart Time Reg.");
-  lcd.setCursor(0, 1);
+  lcd.setCursor(LCD_ORG_X, LCD_ORG_Y + 1);
   lcd.print("Initializing...");
-  delay(1500);
+  delay(STARTUP_DELAY);
 
   // WiFi Manager
   WiFiManager wifiManager;
   if (!wifiManager.autoConnect("SmartTime_Config")) {
     lcd.clear();
     lcd.print("WiFi failed!");
-    delay(2000);
+    delay(WIFI_FAIL_DELAY);
     ESP.restart();
   }
 
   lcd.clear();
   lcd.print("WiFi Connected");
-  delay(1200);
+  delay(WIFI_SUCCESS_DELAY);
 
   // =================== BLYNK CONNECT ===================
-  Blynk.config(BLYNK_AUTH_TOKEN);  
-  Blynk.connect(2000);  // Do not block boot if Blynk is offline
+  Blynk.config(BLYNK_AUTH_TOKEN);
+  Blynk.connect(2000);  // Avoid blocking if offline
   // ======================================================
 
   // === Restart endpoint (dashboard) ===
@@ -102,7 +122,7 @@ void setup() {
     server.send(200, "text/plain", "Device restarting...");
     lcd.clear();
     lcd.print("Restarting...");
-    delay(1000);
+    delay(RESTART_DELAY);
     ESP.restart();
   });
   server.begin();
@@ -115,18 +135,18 @@ void setup() {
 // LOOP
 // ===================================================================
 void loop() {
-  Blynk.run();           // <--- REQUIRED FOR BLYNK
-  server.handleClient(); // Dashboard restart
+  Blynk.run();           // Required for Blynk
+  server.handleClient(); // Handles dashboard restart requests
 
-  // === PHYSICAL RESTART BUTTON ===
+  // === Physical restart button ===
   if (digitalRead(RESTART_BUTTON) == LOW) {
     lcd.clear();
     lcd.print("Restarting...");
-    delay(500);
+    delay(RESTART_DELAY);
     ESP.restart();
   }
 
-  // RFID handling
+  // RFID check
   if (!mfrc522.PICC_IsNewCardPresent()) return;
   if (!mfrc522.PICC_ReadCardSerial()) return;
 
@@ -143,7 +163,7 @@ void loop() {
 
   lcd.clear();
   lcd.print("Tag:");
-  lcd.setCursor(0, 1);
+  lcd.setCursor(LCD_ORG_X, LCD_ORG_Y + 1);
   lcd.print(uidString);
 
   // IN / OUT logic
@@ -153,7 +173,7 @@ void loop() {
   sendToServer(uidString, state);
 
   mfrc522.PICC_HaltA();
-  delay(2000);
+  delay(UNKNOWN_TAG_DELAY);
   lcd.clear();
   lcd.print("Scan next tag...");
 }
@@ -216,21 +236,21 @@ void sendToServer(String uid, String state) {
 
   Serial.print("[HTTP] Response: ");
   Serial.println(response);
-  
+
   lcd.clear();
 
   // Unknown tag
   if (response.indexOf("Unknown RFID tag") != -1) {
     digitalWrite(LED_RED, HIGH);
     lcd.print("Unknown Tag!");
-    lcd.setCursor(0, 1);
+    lcd.setCursor(LCD_ORG_X, LCD_ORG_Y + 1);
     lcd.print("Access Denied");
 
     Blynk.virtualWrite(V0, uid);
     Blynk.virtualWrite(V1, "UNKNOWN");
     Blynk.virtualWrite(V2, "Unknown tag detected");
 
-    delay(2000);
+    delay(UNKNOWN_TAG_DELAY);
     digitalWrite(LED_RED, LOW);
     return;
   }
@@ -248,18 +268,18 @@ void sendToServer(String uid, String state) {
   digitalWrite(LED_RED, LOW);
 
   lcd.print(name);
-  lcd.setCursor(0, 1);
+  lcd.setCursor(LCD_ORG_X, LCD_ORG_Y + 1);
   lcd.print("Checked ");
   lcd.print(status);
 
   Blynk.virtualWrite(V0, name);
   Blynk.virtualWrite(V1, status);
+
   String timeValue = getValue(response, "\"time\":\"", "\"");
-  Blynk.virtualWrite(V2,timeValue);
+  Blynk.virtualWrite(V2, timeValue);
 
-  delay(2000);
+  delay(UNKNOWN_TAG_DELAY);
 }
-
 
 // ===================================================================
 // STRING HELPER
@@ -281,7 +301,7 @@ BLYNK_WRITE(V3) {
   if (v == 1) {
     lcd.clear();
     lcd.print("Restarting...");
-    delay(1000);
+    delay(RESTART_DELAY);
     ESP.restart();
   }
 }

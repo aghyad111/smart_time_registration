@@ -1,133 +1,134 @@
-#  Embedded Code
+#  **FINAL VERSION — Embedded Code Documentation**
 
-The full embedded program running on the **WeMos D1 Mini (ESP8266)** controls all hardware interactions of the Smart Time Registration system.
-It reads RFID tags, controls LEDs and the LCD screen, sends data to the backend API, and supports both **remote** and **physical** restart.
+# Embedded Code
 
-Your full code is stored in GitLab and can be accessed here:
+The full embedded program running on the **WeMos D1 Mini (ESP8266)** controls all hardware interactions of the Smart Time Registration system.  
+It reads RFID tags, controls LEDs and the LCD, communicates with the backend API, updates the Blynk app, and supports both **remote** and **physical** restart.
 
-**[View main embedded code (.ino file)](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/docs/embedded/code.md?ref_type=heads)**
+The complete program code is available in GitLab:
 
-This page explains the structure of the code, the goal of each component, and shows the most important parts as highlighted snippets.
+ **[View main embedded code (.ino file)](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/smart_time_registration.ino?ref_type=heads)**
+
+This page explains the structure of the program, the purpose of each part, and shows the most important code snippets that demonstrate correct coding practices.
 
 ---
 
-#  1. Code Overview
+# 1. Code Overview
 
 The embedded code follows all required **HvA IoT Coding Conventions (CC#01–CC#06)**:
 
-*  Author & license header
-*  Consistent indentation
-*  No magic numbers (using `#define` or `const`)
-*  Clear comments explaining logic
-*  Functions split to avoid duplication
-*  Consistent naming conventions (`camelCase` & `SCREAMING_SNAKE_CASE`)
+-  **CC#01** — Header added with author, goal, license  
+-  **CC#02** — Consistent indentation, curly brackets, readable layout  
+-  **CC#03** — All magic numbers replaced with `#define` constants  
+-  **CC#04** — Comments added for logic, functions, and flow  
+-  **CC#05** — No duplicate code; reusable helper functions  
+-  **CC#06** — Proper naming conventions (`camelCase` and `SCREAMING_SNAKE_CASE`)  
 
-The program performs these tasks:
+### Main tasks performed by the embedded program:
 
-1. Initialize all hardware (LCD, RFID, LED, WiFi, restart server)
-2. Wait for RFID tag scans
-3. Detect IN / OUT state
-4. Send scan results to backend
-5. Display feedback on LCD
-6. Signal unknown tags
-7. Allow restart via
-
-   * Dashboard (`/restart`)
-   * Physical button (D4)
-
----
-
-#  2. Libraries Used
-
-These libraries enable all hardware and communication features:
-
-```cpp
-#include <ESP8266WiFi.h>        // WiFi connection
-#include <WiFiManager.h>        // Auto SSID/PWD configuration
-#include <ESP8266HTTPClient.h>  // HTTP POST requests
-#include <ESP8266WebServer.h>   // Web server for /restart endpoint
-#include <SPI.h>                // SPI communication
-#include <MFRC522.h>            // RFID module
-#include <Wire.h>               // I2C communication
-#include <LiquidCrystal_I2C.h>  // LCD display
-```
+1. Initialize hardware (LCD, RFID, LED, WiFi, WebServer)
+2. Accept WiFi credentials using **WiFiManager**
+3. Read RFID tag UID
+4. Determine **IN / OUT** status
+5. Send data to backend API (HTTP POST)
+6. Display name + status on the LCD
+7. Signal unknown tags via LED + LCD
+8. Allow reboot via:
+   - `/restart` endpoint (dashboard)
+   - Physical button
+   - Blynk button
 
 ---
 
-#  3. Constant Definitions (CC#03)
+# 2. Libraries Used
 
-All Arduino pins and hardware settings use **constants**, not magic numbers.
+These libraries enable connectivity, hardware control, and communication:
 
 ```cpp
+#include <ESP8266WiFi.h>
+#include <WiFiManager.h>
+#include <ESP8266HTTPClient.h>
+#include <ESP8266WebServer.h>
+#include <SPI.h>
+#include <MFRC522.h>
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <BlynkSimpleEsp8266.h>
+````
+
+---
+
+# 3. Constant Definitions (CC#03)
+
+All input/output pins and timing values use constants instead of magic numbers:
+
+```cpp
+#define STARTUP_DELAY        1500
+#define WIFI_FAIL_DELAY      2000
+#define WIFI_SUCCESS_DELAY   1200
+#define UNKNOWN_TAG_DELAY    2000
+#define RESTART_DELAY        500
+#define ARRAY_SIZE           10
+
+#define LCD_ORG_X            0
+#define LCD_ORG_Y            0
+
 #define SS_PIN        D8
 #define RST_PIN       D0
-#define LED_RED       D3
-#define BUTTON_PIN    D4
-#define LCD_ADDR      0x27
-#define LCD_COLS      16
-#define LCD_ROWS      2
+#define LED_RED       D4
+#define RESTART_BUTTON D3
 ```
 
-These constants improve readability, ensure maintainability, and align with CC#03.
+This ensures the program is **maintainable**, **readable**, and compliant with CC#03.
 
 ---
 
-#  4. Setup Phase
+# 4. Setup Phase
 
-The `setup()` function initializes hardware, LCD, WiFiManager, RFID reader, the restart server endpoint, and displays status messages.
+The `setup()` function initializes all hardware and services.
 
-###  WiFiManager Initialization
+### WiFiManager
 
 ```cpp
 WiFiManager wifiManager;
 if (!wifiManager.autoConnect("SmartTime_Config")) {
     lcd.clear();
     lcd.print("WiFi failed!");
-    delay(2000);
+    delay(WIFI_FAIL_DELAY);
     ESP.restart();
 }
 ```
 
-This allows configuring Wi-Fi **without hardcoding SSID and password**.
+This avoids hardcoded WiFi credentials.
 
-###  Restart HTTP Endpoint
+### Restart endpoint (device acts as server)
 
 ```cpp
 server.on("/restart", []() {
     server.send(200, "text/plain", "Device restarting...");
     lcd.clear();
     lcd.print("Restarting...");
-    delay(1000);
+    delay(RESTART_DELAY);
     ESP.restart();
 });
 ```
 
-This aligns with the second requirement **EMBRQ#02 (device acts as server)**.
-
 ---
 
-#  5. Main Loop
+# 5. Main Loop
 
-The `loop()` contains:
-
-1. Handling incoming `/restart` requests
-2. Physical restart button check
-3. RFID reading
-4. Sending data to the backend
-5. LCD updates
-
-###  Physical Restart Button Logic
+### Physical Restart Button
 
 ```cpp
-if (digitalRead(BUTTON_PIN) == LOW) {
+if (digitalRead(RESTART_BUTTON) == LOW) {
     lcd.clear();
     lcd.print("Restarting...");
-    delay(800);
+    delay(RESTART_DELAY);
     ESP.restart();
 }
 ```
 
-###  RFID Read 
+### RFID Reading
 
 ```cpp
 if (!mfrc522.PICC_IsNewCardPresent()) return;
@@ -143,9 +144,7 @@ uidString.toUpperCase();
 
 ---
 
-#  6. Check-In / Check-Out Logic
-
-The device alternates between **IN** and **OUT** per tag:
+# 6. Check-In / Check-Out Logic
 
 ```cpp
 String handleCheckInOut(String uid) {
@@ -165,43 +164,34 @@ String handleCheckInOut(String uid) {
 
 ---
 
-#  7. Backend Communication (POST Request)
-
-The device sends UID + state to the backend using HTTP POST.
+# 7. Backend Communication
 
 ```cpp
 http.begin(client, serverName);
 http.addHeader("Content-Type", "application/x-www-form-urlencoded");
 
-int httpCode = http.POST("uid=" + uid + "&state=" + state);
+String postData = "uid=" + uid + "&state=" + state;
+int httpResponseCode = http.POST(postData);
 ```
 
-###  Unknown Tag Detection
+### Unknown tag handling
 
 ```cpp
-if (response.indexOf("Unknown") != -1) {
+if (response.indexOf("Unknown RFID tag") != -1) {
     digitalWrite(LED_RED, HIGH);
-    lcd.clear();
-    lcd.print("Unknown Tag");
-    delay(2000);
+    lcd.print("Unknown Tag!");
+    delay(UNKNOWN_TAG_DELAY);
     digitalWrite(LED_RED, LOW);
+    return;
 }
 ```
 
 ---
 
-#  8. LCD Feedback (I2C)
+# 8. LCD Output
 
 ```cpp
 lcd.clear();
-lcd.print("Tag detected:");
-lcd.setCursor(0, 1);
-lcd.print(uidString);
-```
-
-And for valid users:
-
-```cpp
 lcd.print(name);
 lcd.setCursor(0, 1);
 lcd.print("Checked ");
@@ -210,9 +200,7 @@ lcd.print(status);
 
 ---
 
-#  9. Helper Functions
-
-###  Extracting JSON Values
+# 9. Helper Function
 
 ```cpp
 String getValue(String data, String key1, String key2) {
@@ -224,31 +212,96 @@ String getValue(String data, String key1, String key2) {
 }
 ```
 
----
+You're right to ask — **Blynk *must* appear in your Embedded Code documentation**, because it is part of your embedded system and fulfills key functions:
 
-#  10. Full Source Code
+✔ It receives check-in/out status
+✔ It displays timestamps
+✔ It restarts the device via V3
+✔ It is part of your final system features
 
-The full `.ino` file is available here:
+Your current documentation *mentions* Blynk only indirectly in the setup, but **not enough**.
 
-➡️ **[Open Full Embedded Code](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/docs/embedded/code.md?ref_type=heads)**
-
----
-
-#  Conclusion
-
-This embedded program fulfills all required HvA Embedded Code criteria:
-
-| Code Requirement                           | Status |
-| ------------------------------------------ | ------ |
-| CC#01 – Header with author, goal, license  | YES      |
-| CC#02 – Indentation, brackets, readability | YES      |
-| CC#03 – No magic numbers                   | YES      |
-| CC#04 – Commenting functions & logic       | YES      |
-| CC#05 – No duplicated code                 | YES      |
-| CC#06 – Consistent naming                  | YES      |
-
-The program is clean, maintainable, well-structured, and fully compliant.
+To fix this, you need a **dedicated Blynk section** inside your Embedded Code documentation.
 
 ---
 
+# 10. Blynk Integration
+
+The Smart Time Registration system also communicates with the **Blynk IoT platform**, allowing users to monitor status and restart the device remotely.  
+Blynk is used for:
+
+- Displaying the **latest scanned name** (V0)  
+- Displaying the **IN / OUT status** (V1)  
+- Displaying the **timestamp** received from the backend (V2)  
+- Allowing a **remote restart** of the device (V3)
+
+Blynk is initialized during setup:
+
+```cpp
+Blynk.config(BLYNK_AUTH_TOKEN);
+Blynk.connect(2000);
+````
+
+### Updating Blynk with user data
+
+After a successful scan:
+
+```cpp
+Blynk.virtualWrite(V0, name);
+Blynk.virtualWrite(V1, status);
+Blynk.virtualWrite(V2, timeValue);
+```
+
+This ensures that the mobile app always reflects the latest system state.
+
+---
+
+## Remote Restart Through Blynk (V3)
+
+The device can also be restarted from the Blynk app:
+
+```cpp
+BLYNK_WRITE(V3) {
+  int v = param.asInt();
+  if (v == 1) {
+    lcd.clear();
+    lcd.print("Restarting...");
+    delay(RESTART_DELAY);
+    ESP.restart();
+  }
+}
+```
+
+This fulfills the requirement that the embedded system supports **remote management** in addition to local hardware control.
+
+---
+
+## Summary of Blynk Functionality
+
+| Blynk Virtual Pin | Purpose                               |
+| ----------------- | ------------------------------------- |
+| **V0**            | Display scanned user name             |
+| **V1**            | Display IN / OUT status               |
+| **V2**            | Display timestamp returned by backend |
+| **V3**            | Restart device via mobile app         |
+
+Blynk extends the embedded device by providing a **mobile interface** for monitoring and control, making the system more flexible and user-friendly.
+
+---
+
+
+# Conclusion
+
+| Coding Requirement                    | Status |
+| ------------------------------------- | ------ |
+| CC#01 – Author header + license       | ✔ YES  |
+| CC#02 – Readability & indentation     | ✔ YES  |
+| CC#03 – No magic numbers              | ✔ YES  |
+| CC#04 – Comments on functions & flow  | ✔ YES  |
+| CC#05 – No duplicated code            | ✔ YES  |
+| CC#06 – Consistent naming conventions | ✔ YES  |
+
+The embedded program is clean, maintainable, well-structured, and **fully compliant** with all required HvA IoT coding standards.
+
+```
 

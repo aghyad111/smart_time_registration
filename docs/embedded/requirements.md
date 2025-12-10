@@ -142,6 +142,11 @@ if (!wifiManager.autoConnect("SmartTime_Config")) {
   ESP.restart();
 }
 ```
+##  Link to Embedded Program Code (GitLab)
+
+The complete embedded program code for the Smart Time Registration system is stored in the GitLab repository and can be inspected here:
+
+ **[View Embedded Code on GitLab](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/smart_time_registration.ino?ref_type=heads)**
 
 ---
 
@@ -156,5 +161,6 @@ if (!wifiManager.autoConnect("SmartTime_Config")) {
 | EMBRQ#05    | YES    |
 
 ```
+
 
 

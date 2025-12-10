@@ -12,6 +12,11 @@ The diagram also illustrates power (Vcc) and ground (GND) connections, using a c
 - **Black wires = GND**
 - Other signal wires are colored differently for clarity.
 
+**Power Supply:**  
+The entire embedded system is powered using a **USB Micro cable** connected to the WeMos D1 Mini.  
+This provides both **5V Vcc** and **GND** to the breadboard power rails.
+
+
  > Note: The final wiring diagram was created using **Fritzing**.
 
 
