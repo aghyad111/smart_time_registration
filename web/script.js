@@ -109,9 +109,46 @@ function showAdminDashboard() {
   document.getElementById("historyCard").classList.add("d-none");
   document.getElementById("chartCard").classList.remove("d-none");
 
-  applyFilters();   // <— always use filtered data
+  applyFilters();   // always render according to current filters
   updateStats();
   updateChart();
+}
+
+// ===============================
+// Show history for a specific employee (admin view)
+// ===============================
+function showEmployeeHistory(userId, name) {
+  // Hide admin dashboard components
+  document.querySelector("#employeeTable").closest(".card").classList.add("d-none");
+  document.getElementById("stats-cards").classList.add("d-none");
+  document.getElementById("filtersRow").classList.add("d-none");
+  document.getElementById("chartCard").classList.add("d-none");
+
+  // Show history card
+  document.getElementById("historyCard").classList.remove("d-none");
+
+  const tbody = document.querySelector("#historyTable tbody");
+  tbody.innerHTML = "";
+
+  const records = allHistory.filter(r => r.user_id == userId);
+
+  records.forEach(r => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${r.record_id}</td>
+      <td class="status-${r.status}">${r.status}</td>
+      <td>${r.timestamp}</td>
+    `;
+    tbody.appendChild(row);
+  });
+
+  document.getElementById("historyTitle").textContent =
+    `${name} — Check-in/Out History`;
+
+  // Back button returns to admin dashboard
+  document.getElementById("backButton").onclick = () => {
+    showAdminDashboard();
+  };
 }
 
 // ===============================
@@ -153,11 +190,23 @@ function renderMainTable(data) {
     const row = document.createElement("tr");
     row.innerHTML = `
       <td>${emp.user_id}</td>
-      <td>${emp.name}</td>
+      <td class="employee-link text-primary" style="cursor:pointer;"
+          data-user-id="${emp.user_id}" data-user-name="${emp.name}">
+        ${emp.name}
+      </td>
       <td class="status-${emp.status}">${emp.status}</td>
       <td>${emp.timestamp}</td>
     `;
     tbody.appendChild(row);
+  });
+
+  // Attach click handlers AFTER rows are in the DOM
+  tbody.querySelectorAll(".employee-link").forEach(cell => {
+    const id = cell.dataset.userId;
+    const name = cell.dataset.userName;
+    cell.addEventListener("click", () => {
+      showEmployeeHistory(id, name);
+    });
   });
 }
 
@@ -210,9 +259,10 @@ setInterval(async () => {
   await loadData();
 
   if (isAdmin) {
+    // Only update data; keep current view (dashboard or history)
     updateStats();
     updateChart();
-    applyFilters();   // <— KEEP FILTERS ALWAYS ACTIVE
+    applyFilters();   // keeps search & filter active
   } else {
     showUserDashboard();
   }
