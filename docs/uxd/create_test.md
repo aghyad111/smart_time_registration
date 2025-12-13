@@ -162,9 +162,9 @@ All required files are included in the repository:
  [Download final_ux_parts.stl](../assets/final_ux_parts.stl)
 
 
- [Ultimaker Design Preview Video](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
+ [Ultimaker Preview Video - enclosure body](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
 
- [Ultimaker Design Preview Video](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-13%2022-08-02.mp4)
+ [Ultimaker Preview Video - final parts](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-13%2022-08-02.mp4)
 
 
 
@@ -192,7 +192,20 @@ The following requirements were chosen because they impact usability and core fu
 4. **Admin should see the full employee dashboard.**
 5. **Enclosure must allow users to comfortably scan RFID tags.**
 
-These requirements directly affect the design, realisation, and use of the system → fulfilling rubric criteria.
+These requirements directly affect the design, realisation, and use of the system .
+
+### **Requirement → Test Mapping**
+
+To clearly show how each requirement was validated, the table below links each user requirement to the specific test activity and the outcome.
+
+| User Requirement | Test Performed | Result |
+|------------------|----------------|--------|
+| User can scan RFID tag and receive validation | Participant scans tag and checks LCD feedback | **Passed** (5/5 users succeeded) |
+| System distinguishes between admin and normal users (UID validation) | User enters UID and dashboard loads correct view | **Passed** (5/5 correct role detection) |
+| Dashboard shows correct personal history | User navigates to “History” and checks entries | **Passed** (2 users needed minor guidance) |
+| Admin can see full employee dashboard | Admin UID tested to load full dashboard | **Passed** |
+| Enclosure must allow comfortable RFID scanning | Participants scan through the enclosure slot | **Passed** (improved with adding “Scan Here”) |
+
 
 ---
 
@@ -276,7 +289,7 @@ Testing time per participant: **~20 minutes**
 ---
 
 
-## ** 2.4 Individual Test Results**
+## **2.4 Individual Test Results**
 
 The results of each test participant are listed separately below. Each table shows:
  task completion,
@@ -355,7 +368,7 @@ The system validated UIDs correctly, the enclosure supported smooth scanning, an
 The average satisfaction score was **4.4/5**, which meets the requirement of being above 4.  
 The average task completion time was **1.2 minutes**, well within the 2-minute goal.
 
-The main improvements needed were related to clarity (bigger error text, “Scan Here” label) and small enclosure adjustments.  
+The main improvements needed were related to clarity (bigger error text, adding “Scan Here” above the RFID window) and small enclosure adjustments.  
 These changes were applied in the optimisation section and will be included in the next version of the enclosure.
 
 ---
@@ -398,5 +411,9 @@ During assembly and test fitting, additional improvements were identified that w
 These optimisations were based on hands-on assembly and ensure the final enclosure is practical, durable, and easy to reproduce.
 
 ---
+
+### **3.3 Final Reflection on Create & Test Phase**
+
+The Create & Test phase showed that the Smart Time Registration system meets all essential usability, performance, and hardware requirements. User testing confirmed that the device is fast, reliable, and easy to understand. The enclosure improvements—such as the “Scan Here” above the RFID window, larger USB port, and better internal spacing—directly solved issues found during testing. These optimisations increased overall clarity, scanning speed, and assembly quality. The final product is now more intuitive, more robust, and fully ready for real-world use.
 
 
