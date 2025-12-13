@@ -75,24 +75,53 @@ Content-Type: application/x-www-form-urlencoded
 uid=D3A61632&state=IN
 ```
 
+> Note: Opening `/post_data.php` in a browser will always return `"Missing UID or state"` because this endpoint only accepts POST data from the embedded device.
+
 ---
 
-#  ✔ Successful Response (JSON)
+# 4. Successful Response (JSON)
 
 ### If the UID exists in the database:
 
 ```json
 {
   "success": true,
-  "user": "Ahmad",
-  "status": "IN",
-  "message": "User Ahmad checked IN"
+  "latest": [
+    {
+      "user_id": "1",
+      "name": "Aghyad Othman",
+      "uid": "D3A61632",
+      "is_admin": "1",
+      "status": "OUT",
+      "timestamp": "2025-12-10 18:04:01"
+    },
+    {
+      "user_id": "3",
+      "name": "Marwan Othman",
+      "uid": "03A4B620",
+      "is_admin": "0",
+      "status": "IN",
+      "timestamp": "2025-12-10 15:10:02"
+    }
+  ],
+  "history": [
+    {
+      "record_id": "103",
+      "user_id": "1",
+      "name": "Aghyad Othman",
+      "uid": "D3A61632",
+      "is_admin": "1",
+      "status": "OUT",
+      "timestamp": "2025-12-10 18:04:01"
+    }
+  ]
 }
+
 ```
 
 ---
 
-# ❌ Error Responses
+# Error Responses
 
 ### Unknown tag:
 
@@ -152,6 +181,8 @@ This endpoint returns:
 
 This allows the dashboard to show real-time tables and charts.
 
+> The `latest` array always contains exactly one entry per employee, representing their most recent IN/OUT state.
+
 ---
 
 ##  Successful Response (JSON)
@@ -164,35 +195,41 @@ This allows the dashboard to show real-time tables and charts.
   "latest": [
     {
       "user_id": "1",
-      "name": "Ahmad",
-      "status": "IN",
-      "timestamp": "2025-11-21 15:40:18"
+      "name": "Aghyad Othman",
+      "uid": "D3A61632",
+      "is_admin": "1",
+      "status": "OUT",
+      "timestamp": "2025-12-10 18:04:01"
     },
     {
-      "user_id": "2",
-      "name": "Omar",
-      "status": "OUT",
-      "timestamp": "2025-11-21 15:39:12"
+      "user_id": "3",
+      "name": "Marwan Othman",
+      "uid": "03A4B620",
+      "is_admin": "0",
+      "status": "IN",
+      "timestamp": "2025-12-10 15:10:02"
     }
   ],
   "history": [
     {
-      "record_id": "12",
+      "record_id": "103",
       "user_id": "1",
-      "name": "Ahmad",
+      "name": "Aghyad Othman",
+      "uid": "D3A61632",
+      "is_admin": "1",
       "status": "OUT",
-      "timestamp": "2025-11-21 14:18:05"
-    },
-    {
-      "record_id": "13",
-      "user_id": "1",
-      "name": "Ahmad",
-      "status": "IN",
-      "timestamp": "2025-11-21 15:40:18"
+      "timestamp": "2025-12-10 18:04:01"
     }
   ]
 }
 ```
+
+### Additional Returned Fields
+
+| Field      | Description                                      |
+|------------|--------------------------------------------------|
+| `uid`      | The RFID tag assigned to the user                |
+| `is_admin` | `1` = admin user, `0` = normal employee          |
 
 ---
 
