@@ -28,13 +28,22 @@ The housing includes:
 
 ### **Material Used**
 
-* **PLA Filament (Generic PLA)**
+* **PLA Filament**
 
-  * Diameter: *1.75 mm*
-  * Color: *Grey*
-  * Reason: PLA prints cleanly, has good strength for electronics housing, and does not warp easily.
+To allow anyone to fully reproduce the enclosure, below are the exact material specifications used:
 
-This combination of material and device selection allows **easy replication** of the enclosure.
+| Component | Specification |
+|----------|---------------|
+| **Filament Type** | PLA (Polylactic Acid) |
+| **Filament Diameter** | 1.75 mm |
+| **Brand** | Generic PLA |
+| **Color** | Black |
+| **Printer Model** | Ultimaker 2+ Connect |
+| **Nozzle Diameter** | 0.4 mm |
+| **Bed Temperature** | 60°C |
+| **Nozzle Temperature** | 200°C |
+
+These values match the real print settings and allow a complete replication of the enclosure.
 
 ---
 
@@ -143,9 +152,9 @@ All required files are included in the repository:
 
  ![Design Screenshot](../assets/ultimaker_screenshot_cover.JPG)
 
- [Download ux_design_v3.stl](../assets/ux_design_push_button.stl)
+ [Download enclosure_body.stl](../assets/ux_design_push_button.stl)
 
- [Download ux_design_v3.stl](../assets/design_cover_v2.stl)
+ [Download enclosure_cover.stl](../assets/design_cover_v2.stl)
 
  [Ultimaker Design Preview Video](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
 
@@ -329,22 +338,55 @@ The results of each test participant are listed separately below. Each table sho
 
 ---
 
+## 2.5 Test Conclusion
+
+All five participants were able to complete the RFID scanning and dashboard tasks.  
+The system validated UIDs correctly, the enclosure supported smooth scanning, and the dashboard views worked as expected.
+
+The average satisfaction score was **4.4/5**, which meets the requirement of being above 4.  
+The average task completion time was **1.2 minutes**, well within the 2-minute goal.
+
+The main improvements needed were related to clarity (bigger error text, “Scan Here” label) and small enclosure adjustments.  
+These changes were applied in the optimisation section and will be included in the next version of the enclosure.
+
+---
+
 # **3. Optimising the Design Based on Test Results**
 
 ### **What Worked Well**
 
-* Real-time check-ins updated instantly
-* UID admin validation worked correctly
-* Enclosure openings fit LCD + RFID reader perfectly
+* Real-time check-ins updated instantly  
+* UID admin validation worked correctly  
+* Enclosure openings aligned well with the LCD and RFID reader  
 
-### **Changes to Implement**
+---
 
-* Add small text near the RFID window: “Scan Here”
-* Increase font size of on-screen error messages
-* Add a sloped surface for smoother tag scanning
-* Slightly enlarge USB cut-out for easier cable access
+### **3.1 Impact of Optimisations on Final Product**
 
-These improvements will be integrated into the final enclosure version.
+Based on user testing and firmware behaviour, several usability and physical adjustments were made.  
+These optimisations improved clarity, scanning speed, and hardware fit.
+
+| Issue Found During Testing | Optimisation Applied | Impact |
+|----------------------------|----------------------|--------|
+| Users struggled to know where to scan | Added “Scan Here” text + improved RFID slot shape | Faster scanning, fewer mistakes |
+| LCD error text too small | Increased font size in firmware | Higher readability for all users |
+| USB cable did not fit smoothly | Enlarged USB port opening in enclosure | Easier cable connection |
+| Tags sometimes touched enclosure edges | Added small rounding near RFID scan area | Smoother scanning movement |
+
+These changes significantly improved ease of use and physical ergonomics.
+
+---
+
+### **3.2 Optimising Based on Manual Manufacturing Experience**
+
+During assembly and test fitting, additional improvements were identified that were not visible in digital design alone:
+
+* Increased enclosure height by **2 mm** after noticing wire pressure.  
+* Widened the USB port after testing multiple real USB cables.  
+* Adjusted button hole diameter after checking fit with physical hardware.  
+* Added internal supports to prevent the RC522 module from shifting.
+
+These optimisations were based on hands-on assembly and ensure the final enclosure is practical, durable, and easy to reproduce.
 
 ---
 
