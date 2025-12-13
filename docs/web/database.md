@@ -5,6 +5,21 @@ This part explains how I designed and implemented the database for my Smart Time
 
 My goal was to make the structure clean, simple, and flexible, so that the system doesn’t break if more users, tags, or features are added later.
 
+## Table of Contents
+- [1. Database Overview](#1-database-overview)
+- [2. Database Diagram (ERD)](#2-database-diagram-erd)
+- [3. Table Descriptions](#3-table-descriptions)
+- [3.4 Primary Key Choices and Candidate Keys](#34-primary-key-choices-and-candidate-keys)
+- [3.5 Adding Admin Permissions for UID Login](#35-adding-admin-permissions-for-uid-login-is_admin-column)
+- [4. Normalization](#4-normalization)
+- [4.1 Why I Chose These Data Types](#41-why-i-chose-these-data-types)
+- [5. SQL Creation Script](#5-sql-creation-script)
+- [5.1 How to Use the SQL Script](#51-how-to-use-the-sql-script-step-by-step-guide)
+- [6. Example Data](#6-example-data)
+- [7. How the API Uses the Database](#7-how-the-api-uses-the-database)
+- [8. Fixing the Timestamp Problem](#8-fixing-the-timestamp-problem)
+- [9. Why This Database Fits the Project](#9-why-this-database-fits-the-project)
+
 ---
 
 ## 1. Database Overview
@@ -32,6 +47,10 @@ This setup avoids duplicate data and keeps everything organized.
 Below is the diagram I designed in MySQL Workbench:
 
 ![Wiring Diagram – Smart Time Registration](../assets/database_erd.JPG)
+
+This ERD represents the final, improved version of my database.  
+During development I redesigned the structure to remove redundancy, introduce proper relations, and ensure the system is scalable if more sensors, tags, or users are added later. This final model satisfies full normalization (1NF–3NF) and works efficiently with both the embedded device and the dashboard.
+
 
 ### Explanation of the Relationships
 
@@ -99,6 +118,101 @@ This makes the system faster and easier to work with:
 
 ---
 
+
+### 3.4 Primary Key Choices and Candidate Keys
+
+Each table in my database has a clear and logical Primary Key:
+
+| Table       | Primary Key | Reason                                                                                                                     |
+| ----------- | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `users`     | `user_id`   | Unique identifier for each employee. An email cannot be used because they can change.                               |
+| `rfid_tags` | `tag_id`    | Every tag gets an internal ID. The UID itself could have been a candidate key, but using an integer PK makes joins faster. |
+| `checkins`  | `id`        | Each scan must have its own unique entry. Timestamp alone is not reliable, so an AUTO_INCREMENT key is required.           |
+
+### Candidate Key Discussion
+
+* In the `rfid_tags` table, the **UID** is a natural candidate key.
+* However, I selected `tag_id` as the Primary Key because:
+
+    - integer PKs index faster,
+    - foreign keys referencing `INT` perform better,
+    - the UID remains unique using a `UNIQUE` constraint.
+
+### Final Conclusion
+
+The chosen Primary Keys are:
+
+* Not too wide
+* Efficient for joins
+* Stable identifiers that never change
+
+---
+
+## 3.5 Adding Admin Permissions for UID Login (is_admin Column)
+
+To support the dashboard login system, I added an **is_admin** column to the `users` table.  
+This allows the system to distinguish between:
+
+- **Admin users** → full dashboard access  
+- **Normal users** → only their own history  
+
+Without storing this information in the database, the dashboard would not be able to decide which interface to show after a UID login.
+
+### SQL Changes Made
+
+```sql
+ALTER TABLE users
+ADD COLUMN is_admin TINYINT(1) NOT NULL DEFAULT 0;
+
+UPDATE users
+SET is_admin = 1
+WHERE user_id = 1;
+
+UPDATE users
+SET is_admin = 0
+WHERE user_id != 1;
+```
+
+### Why This Was Necessary
+
+* The dashboard must know whether a scanned UID belongs to an **admin**.
+* Hard-coding admin roles in JavaScript is insecure and not scalable.
+* Storing the role in the database makes the system:
+
+  * easier to maintain,
+  * more flexible (more admins can be added later),
+  * consistent with proper authentication design.
+
+### How the Dashboard Uses This Field
+
+When a user logs in with their UID, the JSON returned from `get_data.php` includes:
+
+```json
+{
+  "user_id": 1,
+  "name": "Aghyad Othman",
+  "uid": "D3A61632",
+  "is_admin": 1,
+  "status": "IN"
+}
+```
+
+And in `script.js`:
+
+```javascript
+isAdmin = (user.is_admin == 1);
+```
+
+* If **is_admin = 1**, the user sees **all employees, charts, filters, and statistics**.
+* If **is_admin = 0**, the dashboard only shows **their own check-in/out history**.
+
+This database update is what makes the UID-based login system fully functional.
+
+
+---
+
+
+
 ## 4. Normalization
 
 The database is fully normalized:
@@ -114,9 +228,30 @@ All non-key columns depend on the primary key.
 ### ✔ 3NF
 
 No redundant data.
+
 For example, I don’t store the employee name inside the checkins table.
 
 ---
+
+### 4.1 Why I Chose These Data Types
+
+I selected each data type deliberately to avoid errors and to make the database fast and efficient:
+
+| Column        | Type             | Reason                                                                 |
+|---------------|------------------|-------------------------------------------------------------------------|
+| `VARCHAR(100)` (names/emails) | Flexible length, prevents wasted storage space.                          |
+| `VARCHAR(50)` (UID)           | An RFID UID is short text, not a number. Cannot start with zero.          |
+| `ENUM('IN','OUT')`            | Prevents invalid values. Only two check-in states are allowed.            |
+| `DATETIME` / `TIMESTAMP`      | Needed for accurate time-based filtering and history overview.            |
+| `INT` (IDs)                   | Fast indexing, works perfectly with AUTO_INCREMENT.                       |
+
+These choices ensure:
+
+- No invalid status values can ever be inserted  
+- No leading-zero UID errors  
+- Fast filtering on timestamps  
+- Clean, minimal storage use  
+
 
 ## 5. SQL Creation Script
 
@@ -157,6 +292,19 @@ CREATE TABLE `checkins` (
   CONSTRAINT `checkins_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 ```
+
+---
+
+## 5.1 How to Use the SQL Script (Step-by-Step Guide)
+
+To set up the database in MySQL Workbench:
+
+1. Open **MySQL Workbench** and connect to your database server.
+2. Click **File → Open SQL Script**.
+3. Select the `.sql` file from my GitLab repository.
+4. Press **Execute** (lightning icon).
+5. The tables `users`, `rfid_tags`, and `checkins` are created automatically.
+6. Insert example data or scan an RFID tag with the WeMos to start filling the tables.
 
 ---
 
@@ -223,7 +371,6 @@ This fixed the timestamps permanently.
 * Works perfectly with the embedded device
 * Dashboard loads fast
 * Expandable for future features
-
 
 ---
 
