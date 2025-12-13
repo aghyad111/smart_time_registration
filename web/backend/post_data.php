@@ -1,4 +1,12 @@
 <?php
+/* 
+  post_data.php  
+  Handles RFID scans sent from the embedded device and stores check-in/out data.
+  Author: Aghyad Othman
+  Date: 13-12-2025
+*/
+
+
 // === Fix timestamp issue: Set PHP timezone to Amsterdam ===
 date_default_timezone_set('Europe/Amsterdam');
 

@@ -1,4 +1,11 @@
 <?php
+/*
+  get_data.php
+  Returns latest statuses and full history in JSON format for the dashboard.
+  Author: Aghyad Othman
+  Date: 2025-12-01
+*/
+
 header('Content-Type: application/json');
 
 $host = "mariadb";

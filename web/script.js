@@ -1,3 +1,12 @@
+/*
+  script.js
+  Controls dashboard logic: table rendering, filters, charts, login system, restart feature.
+  Author: Aghyad Othman
+  Date: 2025-12-01
+*/
+
+
+
 let allLatest = [];
 let allHistory = [];
 let chart;
