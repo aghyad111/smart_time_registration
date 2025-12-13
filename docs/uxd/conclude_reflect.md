@@ -27,7 +27,7 @@ Pictures on the portfolio show:
 
 * Live updated web dashboard
 
-    [Dashboard using UID validation Video](../assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-13%2023-31-00.mp4)
+    [Dashboard using UID validation Video](../assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-14%2000-18-46.mp4)
     
 
 * History log per user
@@ -36,7 +36,7 @@ Pictures on the portfolio show:
 
 * Admin dashboard view
 
-    ![dashboard admin view Screenshot](../assets/dashboard_admin_view.jpeg)
+    ![dashboard admin view Screenshot](../assets/dashboard_admin_view.png)
 
 
 These images demonstrate that the product works reliably and performs as intended.
@@ -225,8 +225,7 @@ After improvement:
 
 This increased usability and security.
 
-[Dashboard using UID validation Video](../assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-13%2023-31-00.mp4)
-
+[Dashboard using UID validation Video](../assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-14%2000-18-46.mp4)
 
 ---
 
