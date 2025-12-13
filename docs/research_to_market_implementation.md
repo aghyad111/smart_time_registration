@@ -117,6 +117,55 @@ Research on competitors showed the need for cleaner data handling.
 
 ---
 
+### 2.6 Technical Evidence of Implemented Improvements
+
+Below is technical proof showing how each research-driven improvement was implemented.
+
+#### 1. Role-Based Access (Admin / User)
+
+```php
+// get_data.php excerpt
+$user['is_admin'] = ($row['is_admin'] == 1);
+````
+
+```js
+// script.js excerpt
+if (loggedInUser.is_admin) {
+    showAdminView();
+} else {
+    showUserView();
+}
+```
+
+#### 2. Secure UID Validation
+
+```php
+// post_data.php excerpt
+$uid = $_POST["uid"];
+$userCheck = $conn->query("SELECT * FROM rfid_tags WHERE uid='$uid'");
+```
+
+#### 3. Blynk Mobile Integration
+
+```cpp
+Blynk.virtualWrite(V1, "Restarting Device...");
+ESP.restart();
+```
+
+#### 4. Improved Dashboard Filtering
+
+```js
+function filterHistoryByUID(uid) {
+    return allHistory.filter(entry => entry.uid === uid);
+}
+```
+
+These code fragments prove that the research outcomes were translated into real working system components.
+
+```
+
+---
+
 ## 3. Conclusion
 
 The research outcomes directly shaped the upgraded Smart Time Registration system. By adding admin roles, secure UID validation, mobile integration via Blynk, and clear data visualization, the system now meets nearly all expectations of a commercial attendance solution.

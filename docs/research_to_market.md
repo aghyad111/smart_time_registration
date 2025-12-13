@@ -213,6 +213,22 @@ Each improvement came directly from a research need.
 
 ---
 
+### 8.1 Connection Between Research Results and Implemented Improvements
+
+The improvements made in the Smart Time Registration system were directly shaped by the outcomes of the qualitative interviews and competitive market analysis.
+
+| Research Finding | Implemented Improvement | Reasoning |
+|------------------|-------------------------|-----------|
+| Warehouse worker requested fast scanning and supervisor-only access | Added role-based access (admin vs user) | Matches real workplace privacy expectations |
+| Student wanted faster dashboard refresh | Auto-refresh every 5 seconds | Reduces waiting time and increases usability |
+| Shop owner wanted mobile access | Blynk integration with remote restart | Enables remote monitoring and control |
+| Competitors rely on user filtering & admin dashboards | Added admin dashboard + user-specific history | Brings system closer to market standards |
+| Interviewees emphasized simplicity | Clean interface with search & filters | Ensures usability for non-technical users |
+
+This demonstrates that improvements were not random but directly connected to researched real-world needs.
+
+---
+
 ## 9. Conclusion
 
 The research showed that a market-ready attendance system must include:

@@ -27,7 +27,7 @@ Pictures on the portfolio show:
 
 * Live updated web dashboard
 
-     [Dashboard using UID validation Video](../assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-02%2016-02-15.mp4)
+    [Dashboard using UID validation Video](../assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-13%2023-31-00.mp4)
     
 
 * History log per user
@@ -40,6 +40,13 @@ Pictures on the portfolio show:
 
 
 These images demonstrate that the product works reliably and performs as intended.
+
+
+### Product Appearance & Durability
+The final enclosure is not only functional but also visually clean and durable.  
+It is printed using strong PLA with 20% infill, making it resistant to bending and suitable for daily use.  
+All openings (LCD, RFID, USB, button) align precisely with the components, giving the product a professional look.  
+Test users also commented that the enclosure “looks clean” and feels sturdy in hand.
 
 ---
 
@@ -88,6 +95,18 @@ This increases reliability and usability.
 All features were completed and tested within the required deadline.
 Troubleshooting and improvements were added based on user feedback before the final version.
 
+
+### Recommendations for Future Improvements
+While the system meets all selected requirements, several improvements can strengthen future versions:
+
+* Add internal cable channels to make wiring cleaner and more organised.  
+* Replace the push button with a recessed switch to prevent accidental presses.  
+* Add rubber feet under the enclosure to prevent sliding on smooth surfaces.  
+* Use a transparent window over the RFID area to protect the scanner from dust.  
+* Improve dashboard UI with icons and larger text, as suggested by testers.  
+
+These recommendations are based directly on user feedback and real-world testing.
+
 ---
 
 ## 3. Failures During Design & How They Were Solved
@@ -115,6 +134,9 @@ Below are real failures from your project.
 
 **Future approach:** Always test backend JSON with example data before connecting the WeMos.
 
+> *Note: This issue was discovered during development before I started capturing screenshots, so no visual is available.*
+
+
 ---
 
 ###  **Failure 2 — Wrong Access (Normal Users Could See Everything)**
@@ -128,6 +150,8 @@ Below are real failures from your project.
 * Admin users (Aghyad) can view full dashboard
 
 **Future approach:** Add proper role-based routing for more secure access.
+
+> *Note: No screenshot exists because the incorrect dashboard behaviour was fixed immediately during debugging.*
 
 ---
 
@@ -144,6 +168,8 @@ Below are real failures from your project.
 
 **Future approach:** Use flux and lower heat to avoid burning pads.
 
+![soldering failure Screenshot](../assets/IMG_3901.JPG)
+
 ---
 
 ###  **Failure 4 — LCD Contrast Issue**
@@ -158,6 +184,13 @@ Below are real failures from your project.
 
 **Future approach:** Always test displays with both voltage options from the beginning.
 
+* 3.3V power
+![LCD with 3.3V power Screenshot](../assets/IMG_E3902.JPG)
+
+* 5V power
+![LCD with 5V power Screenshot](../assets/IMG_E3903.JPG)
+
+
 ---
 
 ###  **Failure 5 — Data Not Showing Correctly in Dashboard**
@@ -171,6 +204,8 @@ Below are real failures from your project.
 * Ensured correct sorting by timestamp
 
 **Future approach:** Add console logging earlier during development to catch logic bugs faster.
+
+> *Note: The broken data table state was only visible in early testing and was corrected before screenshots were taken.*
 
 ---
 
@@ -189,6 +224,9 @@ After improvement:
 * Shows the correct dashboard version
 
 This increased usability and security.
+
+[Dashboard using UID validation Video](../assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-13%2023-31-00.mp4)
+
 
 ---
 
@@ -214,7 +252,7 @@ After adjusting:
 
 ---
 
-###  **Improvement 4 – Clean Frontend Separation (Admin vs User Experience)**
+###  **Improvement 4 – Clean Frontend Separation (Admin vs Normal User Experience)**
 
 Before improvements, the dashboard was confusing.
 Now:
@@ -237,6 +275,20 @@ Final reflection:
 * Technical issues were identified and solved
 * The dashboard is now cleaner and more user-friendly
 * The project is ready for real-world use in a small environment
+
+### Deeper Reflection
+This project taught me the importance of integrating user feedback early.  
+Many usability issues—such as unclear scan positioning, small LCD text,  
+and tight spaces inside the enclosure—only appeared when real users tested the system.  
+Solving these challenges improved both usability and durability.
+
+In the future, I would:
+* prototype multiple enclosure versions earlier,  
+* involve more diverse test users,  
+* and validate firmware behaviour sooner with mock data.
+
+This approach will make the next iteration even more robust, intuitive, and user-friendly.
+
 
 ---
 
