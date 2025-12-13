@@ -277,6 +277,9 @@ All design files are included and linked:
 
   [Download ux_design_cover_v2.stl](../assets/design_cover_v2.stl)
 
+  [Download final_ux_parts.stl](../assets/final_ux_parts.stl)
+
+
 
   **Tinkercad screenshot:**  
 
@@ -286,12 +289,18 @@ All design files are included and linked:
   
   ![Design Screenshot](../assets/ux_design_v3_cover.JPG)
 
+  ![Design Screenshot](../assets/final_ux_parts_tinkercad.JPG)
 
-* **Ultimaker Cura project (.3mf)**
+
+
+* **Ultimaker Cura project (preview)**
 
   ![Design Screenshot](../assets/ultimaker_screenshot.JPG)
 
   ![Design Screenshot](../assets/ultimaker_screenshot_cover.JPG)
+
+  ![Design Screenshot](../assets/final_ux_parts_ultimaker_preview.JPG)
+
 
 
 

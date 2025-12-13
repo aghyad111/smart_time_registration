@@ -152,11 +152,20 @@ All required files are included in the repository:
 
  ![Design Screenshot](../assets/ultimaker_screenshot_cover.JPG)
 
+ ![Design Screenshot](../assets/final_ux_parts_ultimaker_preview.JPG)
+
+
  [Download enclosure_body.stl](../assets/ux_design_push_button.stl)
 
  [Download enclosure_cover.stl](../assets/design_cover_v2.stl)
 
+ [Download final_ux_parts.stl](../assets/final_ux_parts.stl)
+
+
  [Ultimaker Design Preview Video](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
+
+ [Ultimaker Design Preview Video](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-13%2022-08-02.mp4)
+
 
 
 
@@ -389,6 +398,5 @@ During assembly and test fitting, additional improvements were identified that w
 These optimisations were based on hands-on assembly and ensure the final enclosure is practical, durable, and easy to reproduce.
 
 ---
-
 
 
