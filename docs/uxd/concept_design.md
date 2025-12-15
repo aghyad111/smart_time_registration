@@ -187,6 +187,10 @@ These settings produce a strong, clean, and efficient print without wasting mate
 
     [Ultimaker Design Preview Video](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
 
+    [Ultimaker Design Preview Video](../assets/UM2C_design_cover_v2%20-%20UltiMaker%20Cura%202025-12-15%2017-50-12.mp4)
+
+    [Ultimaker Design Preview Video](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-15%2017-38-27.mp4)
+
 
 * **Screenshot of the Full 3D Model Placed on the Build Plate**
 
