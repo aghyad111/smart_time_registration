@@ -1,116 +1,126 @@
-# Collaboration Agreement — Smart Time Registration Project
+# **Collaboration Agreement — Smart Time Registration Project**
 
-## 1. Team Information
+## **1. Personal Information**
 
-| Name          | E-mail                         | Student number |
-|---------------|--------------------------------|----------------|
-| Aghyad Othman | aghyad.othman@hva.nl          | 500833939      |
-
----
-
-## 2. Product Vision
-
-**Vision Statement:**  
-The goal of the Smart Time Registration project is to simulate a time and attendance registration system using IoT technology. By combining a **WeMos D1 Mini**, **RC522 RFID reader**, and **RFID tags**, the system will record check-in and check-out events of users at specific access points, such as an **office entrance** or **workstation**.  
-
-This project demonstrates how RFID-based identification can be applied to **real-world attendance tracking**, while also providing an educational example of how **embedded systems**, **backend services**, and **dashboards** can be integrated into one complete IoT solution.  
-
-By the end of the project, the aim is to deliver a working system that logs user attendance, stores the events in a database, and displays the data on a web dashboard in an intuitive and user-friendly way.
+| Name          | E-mail                                              | Student number |
+| ------------- | --------------------------------------------------- | -------------- |
+| Aghyad Othman | [aghyad.othman@hva.nl](mailto:aghyad.othman@hva.nl) | 500833939      |
 
 ---
 
-## 3. Definition of Done
+## **2. Product Vision**
 
-**Definition of Done for a User Story**  
-- Work is documented in standard English.  
-- Work is clear enough for another developer or user to understand.  
-- Sources are referenced where relevant.  
-- Code follows consistent coding standards.  
-- Work is committed to GitLab via a merge request.  
-- Work is peer reviewed (if in a team).  
+The goal of the **Smart Time Registration** project is to simulate an IoT-based attendance system using RFID technology.
+The system uses a **WeMos D1 Mini**, **RC522 RFID reader**, and **RFID tags** to register check-in and check-out events at defined access points, such as an office entrance or workstation.
 
-**Definition of Done for a Learning Story**  
-- The learning question is formulated and answered.  
-- Work is documented in standard English.  
-- Work is committed to GitLab via a merge request.  
-- Sources are referenced where used.  
+This blueprint demonstrates how IoT components, backend services, and a web dashboard can be combined into a working solution that:
 
-**Definition of Done for a Product Release**  
-- The release has been tested for bugs.  
-- Documentation is complete and up to date.  
-- All code is merged into the main branch.  
-- Code has been reviewed and approved.  
-- Coding standards are followed.  
+* Reads RFID tags
+* Sends the scan to a backend
+* Stores it in a database
+* Shows real-time data on a dashboard
+
+By the end of the project, my goal is to deliver a fully working system with clear documentation, a functional dashboard, and a 3D-printed enclosure that matches the user needs and IoT blueprint expectations.
 
 ---
 
-## 4. SWOT Analysis
+## **3. Definition of Done**
 
-**Strengths**  
-- Clear blueprint (Smart Time Registration) with existing guidelines.  
-- Previous experience from IoT projects (Weather Station, Step-Hear).  
-- Good knowledge of backend, database, and embedded programming.  
+### **Definition of Done — User Story**
 
-**Weaknesses**  
-- Limited hardware setup (only RFID-based system, no biometric sensors).  
-- Time restrictions due to resit workload.  
-- If solo: limited peer feedback and review.  
+* Work is documented in clear English.
+* The result is understandable for another developer.
+* Sources are added when needed.
+* Code follows consistent standards.
+* Work is committed to GitLab.
+* Teacher feedback is processed (individual project).
 
-**Opportunities**  
-- Learn more about integrating RFID hardware with backend and dashboards.  
-- Improve project documentation and workflow for future projects.  
-- Extend to more advanced access-control systems in future versions.  
+### **Definition of Done — Learning Story**
 
-**Threats**  
-- Hardware issues (e.g., faulty wiring, defective RFID module).  
-- Merge conflicts or GitLab CI/CD errors.  
-- Delays caused by illness, other courses, or workload pressure.  
+* The learning question is clearly written and answered.
+* Documentation is clear and understandable.
+* Work is committed to GitLab.
+* Sources are referenced where used.
 
----
+### **Definition of Done — Product Release**
 
-## 5. Risks and Impediments
-
-- **Risk:** Limited availability of hardware or damaged components.  
-  **Mitigation:** Keep backup components and test wiring early.  
-
-- **Risk:** Time pressure due to balancing resit project with other coursework.  
-  **Mitigation:** Create a detailed weekly planning and maintain daily commits.  
-
-- **Risk:** Possible lack of peer feedback when working individually.  
-  **Mitigation:** Use GitLab documentation and teacher feedback to ensure quality.  
+* The feature works and has been tested.
+* Documentation is complete and updated.
+* All code is merged into the main branch.
+* Code follows clean and consistent structure.
 
 ---
 
-## 6. Expectations, Agreements, and Conditions for Collaboration
+## **4. SWOT Analysis**
 
-- **Presence and Effort:**  
-  - Consistent progress every week.  
-  - Daily commits when working on the project.  
+### **Strengths**
 
-- **Communication:**  
-  - Documentation and progress updates tracked in GitLab.  
-  - Clear commit messages and regularly updated issue board.  
+* Experience with embedded systems, backend, and dashboards.
+* Familiarity with previous IoT projects (Weather Station).
+* Strong debugging and analytical skills.
 
-- **Collaboration Tools:**  
-  - GitLab repository for code, documentation, and issue tracking.  
-  - MkDocs portfolio for presenting results.  
+### **Weaknesses**
 
-- **Decision-Making:**  
-  - Decisions are based on the project blueprint and assessment criteria.  
+* Working individually reduces feedback opportunities.
+* Hardware failures may cause delays.
+* Time pressure due to resit workload.
 
-- **Work-Life Balance:**  
-  - Workload should remain realistic and balanced with other studies.  
+### **Opportunities**
 
-- **Conflict Resolution (if team):**  
-  - Discuss issues openly within the team.  
-  - Involve a coach or teacher for mediation if needed.  
+* Improve integration skills between hardware, backend, and web.
+* Gain experience with RFID systems and IoT communication flows.
+* Strengthen documentation and project planning skills.
+
+### **Threats**
+
+* Damaged or faulty RFID hardware.
+* Unexpected technical issues in Docker or database.
+* Time limitations because of other study tasks.
 
 ---
 
-## 7. Signatures
+## **5. Risks and Impediments**
 
-By signing below, the undersigned agree to the terms and conditions outlined in this collaboration agreement.  
+| Risk                                    | Mitigation                                                 |
+| --------------------------------------- | ---------------------------------------------------------- |
+| Hardware failure (RC522, wiring issues) | Keep backup parts, test regularly                          |
+| Time pressure                           | Follow weekly planning and commit daily                    |
+| Lack of peer review                     | Ask teacher for feedback and rely on documentation quality |
+| Software misconfiguration               | Test early and often, use debugging tools                  |
+
+---
+
+## **6. Expectations & Working Agreements**
+
+### **Personal Agreements**
+
+* Make **daily commits** when working on the project.
+* Keep documentation aligned with the main repo.
+* Use GitLab issues to track progress and tasks.
+* Maintain a clean project structure (embedded, web, UX, RTM).
+
+### **Communication and Documentation**
+
+* All progress is logged in GitLab.
+* Commit messages explain changes clearly.
+* MkDocs pages are updated as work progresses.
+
+### **Decision-Making**
+
+* Decisions are based on the IoT blueprint and teacher feedback.
+
+### **Work-Life Balance**
+
+* Keep workload realistic to avoid burnout.
+
+---
+
+## **7. Signature**
+
+By signing below, I confirm that I will follow the agreements listed in this document.
 
 | Name          | Signature | Date       |
-|---------------|-----------|------------|
-| Aghyad Othman |           | 2025-10-10 |
+| ------------- | --------- | ---------- |
+| Aghyad Othman |![Signature](assets/signature.JPG)| 2025-10-10 |
+
+---
