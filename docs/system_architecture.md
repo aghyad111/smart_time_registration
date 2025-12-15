@@ -35,31 +35,34 @@ This diagram serves as a blueprint for understanding, maintaining, and expanding
 ![System Architecture – Smart Time Registration](assets/Activity_diagram(4).jpeg)
 
 
-## ⚙️ Explanation of Components
+## Explanation of Components
 
-### 🧠 Embedded System Subsystem (WeMos D1 Mini)
+### Embedded System Subsystem (WeMos D1 Mini)
 This subsystem handles the **data collection and device control** part of the IoT system.  
 It reads RFID tags and controls the output indicators based on the backend response.
 
 **Hardware Components:**
-- **WeMos D1 Mini (ESP8266):** The microcontroller that connects to Wi-Fi and runs the embedded logic.  
-- **RC522 RFID Reader (Input):** Detects and reads unique RFID tag IDs from employee cards.  
-- **LCD 16x2 I2C Display (Output):** Displays employee name and check-in/out status.  
-- **Red LED (Output):** Lights up when an unregistered tag is detected (Access Denied).  
+
+  - **WeMos D1 Mini (ESP8266):** The microcontroller that connects to Wi-Fi and runs the embedded logic.  
+  - **RC522 RFID Reader (Input):** Detects and reads unique RFID tag IDs from employee cards.  
+  - **LCD 16x2 I2C Display (Output):** Displays employee name and check-in/out status.  
+  - **Red LED (Output):** Lights up when an unregistered tag is detected (Access Denied).  
 
 **Software Components:**
-- **C/C++ Arduino Program:** Contains the check-in/out logic and communication with backend.  
-- **ESP8266 WiFi + HTTPClient Libraries:** Enable Wi-Fi connectivity and HTTP requests.  
-- **MFRC522 Library:** Handles RFID reading and UID extraction.  
-- **LiquidCrystal_I2C Library:** Displays information on the LCD screen.  
+
+  - **C/C++ Arduino Program:** Contains the check-in/out logic and communication with backend.  
+  - **ESP8266 WiFi + HTTPClient Libraries:** Enable Wi-Fi connectivity and HTTP requests.  
+  - **MFRC522 Library:** Handles RFID reading and UID extraction.  
+  - **LiquidCrystal_I2C Library:** Displays information on the LCD screen.  
 
 
 **Communication Protocols:**
-- **SPI:** Between WeMos D1 Mini and RC522 RFID Reader.  
-- **I²C:** Between WeMos D1 Mini and LCD Display.  
-- **GPIO:** Used to control the Red LED indicator.  
-- **HTTP (Port 80):** For sending UID and status to the backend.  
-- **TCP/IP over WiFi:** For network connection via the local access point.  
+
+  - **SPI:** Between WeMos D1 Mini and RC522 RFID Reader.  
+  - **I²C:** Between WeMos D1 Mini and LCD Display.  
+  - **GPIO:** Used to control the Red LED indicator.  
+  - **HTTP (Port 80):** For sending UID and status to the backend.  
+  - **TCP/IP over WiFi:** For network connection via the local access point.  
 
 
 ##  Web Server Subsystem (Docker Environment)
@@ -81,22 +84,25 @@ All backend logic is contained in the `web/backend/` directory.
 ## 3.1 Backend Files
 
 ### ✔ `post_data.php`
-- Receives UID + state (`IN` or `OUT`) from WeMos  
-- Validates the RFID tag via `rfid_tags` table  
-- Inserts a new record into `checkins`  
-- Returns JSON response (user, status, message)
+
+  - Receives UID + state (`IN` or `OUT`) from WeMos  
+  - Validates the RFID tag via `rfid_tags` table  
+  - Inserts a new record into `checkins`  
+  - Returns JSON response (user, status, message)
 
 ### ✔ `get_data.php`
-- Returns:
-  - Latest status per employee  
-  - Full history for the dashboard  
-- Aggregates and formats results into JSON  
+
+  - Returns:
+    - Latest status per employee  
+    - Full history for the dashboard  
+  - Aggregates and formats results into JSON  
 
 ## 3.2 Responsibilities
-- Accept data from embedded device  
-- Validate RFID tags  
-- Insert attendance records  
-- Provide live data to dashboard (JSON)  
+
+  - Accept data from embedded device  
+  - Validate RFID tags  
+  - Insert attendance records  
+  - Provide live data to dashboard (JSON)  
 
 ## 3.3 Communication
 Backend connects to MariaDB using Docker’s internal hostname:
@@ -108,41 +114,48 @@ host = "mariadb"
 
 Frontend files are located in the `web/` directory.
 ## 4.1 Files
-- `index.html`
-- `script.js`
-- `style.css`
+
+  - `index.html`
+  - `script.js`
+  - `style.css`
 
 ## 4.2 Responsibilities
-- Show live employee statuses  
-- Provide search and filter functions  
-- Show full history on click  
-- Update real-time chart  
-- Auto-refresh latest data  
-- Support dark/light theme  
+
+  - Show live employee statuses  
+  - Provide search and filter functions  
+  - Show full history on click  
+  - Update real-time chart  
+  - Auto-refresh latest data  
+  - Support dark/light theme  
 
 ## 4.3 Data Flow
+
 Frontend makes an HTTP GET request:
 
 GET backend/get_data.php
 
 
 To retrieve:
-- Latest check-in/out per user  
-- Full history (for profile view)  
+
+  - Latest check-in/out per user  
+  - Full history (for profile view)  
 
 ---
 
 
 ###  Database Subsystem (MySQL)
+
 The **MySQL database** stores all user and attendance data.
 
 **Tables:**
-- `users` → stores employee information (user_id, name).  
-- `rfid_tags` → links RFID UIDs to specific users.  
-- `checkins` → stores timestamps and IN/OUT status for each RFID scan.
+
+  - `users` → stores employee information (user_id, name).  
+  - `rfid_tags` → links RFID UIDs to specific users.  
+  - `checkins` → stores timestamps and IN/OUT status for each RFID scan.
 
 **Protocol:**  
-- **MySQL (Port 3306):** Used for data communication between backend and database.
+
+  - **MySQL (Port 3306):** Used for data communication between backend and database.
 
 ---
 
@@ -153,29 +166,33 @@ The MariaDB container stores all project data.
 
 ## 5.1 Tables
 
-### ✔ `users`
-- user_id  
-- name  
-- email  
-- department  
+###  `users`
 
-### ✔ `rfid_tags`
-- tag_id  
-- uid  
-- user_id (FK → users)  
+  - user_id  
+  - name  
+  - email  
+  - department  
 
-### ✔ `checkins`
-- id  
-- tag_id (FK → rfid_tags)  
-- user_id (FK → users)  
-- status (IN/OUT)  
-- timestamp  
+###  `rfid_tags`
+
+  - tag_id  
+  - uid  
+  - user_id (FK → users)  
+
+###  `checkins`
+
+  - id  
+  - tag_id (FK → rfid_tags)  
+  - user_id (FK → users)  
+  - status (IN/OUT)  
+  - timestamp  
 
 ## 5.2 Communication
-- MySQL internal port **3306**
-- Accessed by:
-  - Backend scripts  
-  - phpMyAdmin  
+
+  - MySQL internal port **3306**
+  - Accessed by:
+    - Backend scripts  
+    - phpMyAdmin  
 
 ---
 
@@ -184,19 +201,20 @@ The MariaDB container stores all project data.
 
 Your local machine:
 
-- Runs Docker Engine  
-- Hosts Docker containers  
-- Opens dashboard via browser  
-- Accesses phpMyAdmin for database management  
+  - Runs Docker Engine  
+  - Hosts Docker containers  
+  - Opens dashboard via browser  
+  - Accesses phpMyAdmin for database management  
 
 ---
 
 #  7. Network Access Point (Router)
 
 Responsibilities:
-- Connects WeMos to the same LAN as Docker  
-- Routes HTTP traffic to backend  
-- Ensures stable WiFi communication  
+
+  - Connects WeMos to the same LAN as Docker  
+  - Routes HTTP traffic to backend  
+  - Ensures stable WiFi communication  
 
 ---
 
@@ -219,8 +237,8 @@ Responsibilities:
 
 The system is divided into clearly structured subsystems:
 
-- Hardware: WeMos, RC522, LCD, LED  
-- Communication: SPI / I²C / HTTP / MySQL  
-- Backend: PHP scripts in a Docker container  
-- Database: MariaDB storing all attendance records  
-- Frontend: Dashboard with live updates, filters, history, and charts  
+  - Hardware: WeMos, RC522, LCD, LED  
+  - Communication: SPI / I²C / HTTP / MySQL  
+  - Backend: PHP scripts in a Docker container  
+  - Database: MariaDB storing all attendance records  
+  - Frontend: Dashboard with live updates, filters, history, and charts  
