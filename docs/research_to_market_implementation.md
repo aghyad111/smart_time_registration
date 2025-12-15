@@ -20,10 +20,10 @@ This was the top priority for all interviewed participants.
 * Updated `get_data.php` to send admin info
 * Modified `script.js` so only admins see:
 
-  * Employee table
-  * Filters
-  * Statistics
-  * Chart
+    * Employee table
+    * Filters
+    * Statistics
+    * Chart
 
 Normal users only see their own history.
 
