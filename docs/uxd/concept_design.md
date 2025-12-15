@@ -199,7 +199,25 @@ These settings produce a strong, clean, and efficient print without wasting mate
 
 * **Screenshot of the Estimated Time, Weight & Filament Length**
 
+    **enclosure design**
+
     ![Design Screenshot](../assets/ultimaker_screenshot_3.JPG)
+
+
+
+
+    **enclosure_cover**
+
+    ![Design Screenshot](../assets/design_cover_settings.JPG)
+
+
+    
+
+
+    **final_ux_parts**
+
+    ![Design Screenshot](../assets/final_ux_parts_settings.JPG)
+
 
 
 
@@ -314,21 +332,21 @@ All design files are included and linked:
 
 * **Embedded code (.ino)**
 
-    [View Full Embedded Code (.ino)](/web/smart_time_registration.ino)
+    **[View Full Embedded Code (.ino)](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/smart_time_registration.ino?ref_type=heads)**
 
 * **Dashboard HTML/CSS/JS**
 
-    [View Full HTML Web Dashboard Code](/web/index.html)
+    **[View Full HTML Web Dashboard Code](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/index.html?ref_type=heads)**
 
-    [View Full JS Web Dashboard Code](/web/script.js)
+    **[View Full JS Web Dashboard Code](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/script.js?ref_type=heads)**
 
-    [View Full CSS Web Dashboard Code](/web/style.css)
+    **[View Full CSS Web Dashboard Code](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/style.css?ref_type=heads)**
 
 * **API files (post_data + get_data)**
 
-    [View Full API post_data Code](/web/backend/post_data.php)
+    **[View Full API post_data Code](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/backend/post_data.php?ref_type=heads)**
 
-    [View Full API get_data Code](/web/backend/get_data.php)
+    **[View Full API get_data Code](https://gitlab.fdmci.hva.nl/IoT/herkansers/iot-herkansing-aghyad-othman/-/blob/main/web/backend/get_data.php?ref_type=heads)**
 
 
 

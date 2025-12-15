@@ -135,9 +135,10 @@ The full 3D-printing workflow was documented and supported with screenshots (Tin
 
 Images of:
 
-    Model in Tinkercad
-    Cura preview (line view & slice view)
-    Final print
+  - Model in Tinkercad
+  - Cura preview (line view & slice view)
+  - Final print
+  
 are included in the portfolio folders.
 
 ---
@@ -148,31 +149,45 @@ All required files are included in the repository:
 
 * `3d_files/`
 
- ![Design Screenshot](../assets/ultimaker_screenshot.JPG)
+  [Download enclosure_body.stl](../assets/ux_design_push_button.stl)
 
- ![Design Screenshot](../assets/ultimaker_screenshot_cover.JPG)
-
- ![Design Screenshot](../assets/final_ux_parts_ultimaker_preview.JPG)
+  ![Design Screenshot](../assets/ultimaker_screenshot.JPG)
 
 
- [Download enclosure_body.stl](../assets/ux_design_push_button.stl)
+  [Download enclosure_cover.stl](../assets/design_cover_v2.stl)
 
- [Download enclosure_cover.stl](../assets/design_cover_v2.stl)
-
- [Download final_ux_parts.stl](../assets/final_ux_parts.stl)
+  ![Design Screenshot](../assets/ultimaker_screenshot_cover.JPG)
 
 
- [Ultimaker Preview Video - enclosure body](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
 
- [Ultimaker Design Preview Video](../assets/UM2C_design_cover_v2%20-%20UltiMaker%20Cura%202025-12-15%2017-50-12.mp4)
+  [Download final_ux_parts.stl](../assets/final_ux_parts.stl)
 
- [Ultimaker Design Preview Video](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-15%2017-38-27.mp4)
+  ![Design Screenshot](../assets/final_ux_parts_ultimaker_preview.JPG)
+
+
+
+
+* Videos of the preview ultimaker cura 
+
+    [Ultimaker Preview Video - enclosure body](../assets/UM2C_ux_design_push_button%20-%20UltiMaker%20Cura%202025-12-08%2015-08-48.mp4)
+
+    [Ultimaker Design Preview Video - design cover](../assets/UM2C_design_cover_v2%20-%20UltiMaker%20Cura%202025-12-15%2017-50-12.mp4)
+
+    [Ultimaker Design Preview Video - final ux parts](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-15%2017-38-27.mp4)
 
 
 
 * Screenshots of Cura settings
 
-  ![Design Screenshot](../assets/ultimaker_screenshot_3.JPG)
+    ![Design Screenshot](../assets/ultimaker_screenshot_3.JPG)
+
+    ![Design Screenshot](../assets/design_cover_settings.JPG)
+
+    ![Design Screenshot](../assets/final_ux_parts_settings.JPG)
+
+
+
+
 
 * > (In Progress) Photos of the printed enclosure 
 

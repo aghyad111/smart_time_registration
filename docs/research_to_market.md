@@ -86,33 +86,22 @@ With these improvements, the Smart Time Registration system becomes a realistic 
 
 1. **What attendance features are essential for small businesses and schools?**
 
-   * (e.g., IN/OUT logging, admin overview, history, mobile monitoring)
+    (e.g., IN/OUT logging, admin overview, history, mobile monitoring)
 
 2. **How can authentication be made simple but secure for real users?**
 
-   * (e.g., UID validation, admin user type)
+    (e.g., UID validation, admin user type)
 
 3. **What technical improvements make the system usable in real environments?**
 
-   * (e.g., mobile access, dashboard filtering, user roles)
+    (e.g., mobile access, dashboard filtering, user roles)
 
 4. **Which interface elements make attendance data easy to understand?**
 
-   * (e.g., charts, history table, colored IN/OUT states)
+    (e.g., charts, history table, colored IN/OUT states)
 
 ---
 
-## 7. Research Method
-
-To answer the research question, two existing research methods were selected:
-
-Here is a **more realistic and believable version** of the Qualitative Interviews section — rewritten so it fits what you can truthfully claim **without exaggeration** and without requiring interviews for every single feature.
-
-This version keeps the *quality*, follows the rubric, and stays **fully realistic** for a school IoT project.
-
-Copy/paste it into your Research to Market page.
-
----
 
 # **Qualitative Interviews Section**
 
@@ -188,9 +177,15 @@ Based on research outcomes, the following improvements were implemented:
 
 Admins and normal users are now differentiated. Only **Aghyad Othman** has admin access.
 
+[Dashboard using UID validation Video](assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-14%2000-18-46.mp4)
+
 ###  Blynk Mobile Integration
 
 Real-time system restart through phone, and future potential for mobile logging.
+
+![blynk Screenshot](assets/blynk_restart_off.jpeg)
+![blynk Screenshot](assets/blynk_restart_on.jpeg)
+
 
 ###  Admin Dashboard
 
@@ -201,15 +196,24 @@ Provides:
 * Search
 * Real-time refresh every 5 seconds
 
+![dashboard admin view Screenshot](assets/dashboard_admin_view.png)
+
+
 ###  Normal User View
 
 Shows only the user’s own history (privacy feature requested in interviews).
+
+![normal user view Screenshot](assets/history_log_user.jpeg)
+
 
 ###  Clear UI and charts
 
 Better visualization of check-ins.
 
 Each improvement came directly from a research need.
+
+[Dashboard using UID validation Video](assets/Smart%20Time%20Registration%20Dashboard%20-%20School%20-%20Microsoft​%20Edge%202025-12-14%2000-18-46.mp4)
+
 
 ---
 
@@ -262,8 +266,6 @@ Alldus, M. (n.d.). *TimeMoto time and attendance systems.* TimeMoto. [timemoto w
 BuddyPunch. (n.d.). *Employee time tracking software.* BuddyPunch. [buddypunch website](https://buddypunch.com)
 
 Chart.js. (n.d.). *Chart.js documentation.* [chartjs website](https://www.chartjs.org/docs/latest)
-
-GymMaster. (n.d.). *GymMaster access control & RFID check-in.* [gymmaster website](https://www.gymmaster.com)
 
 Blynk IoT Platform. (n.d.). *Blynk documentation.* [blynk website](https://docs.blynk.io)
 
