@@ -1,95 +1,221 @@
-#  Project Planning – Smart Time Registration
+# **Project Planning – Smart Time Registration**
 
-##  Overview
-The **Smart Time Registration** project is planned out over **10 weeks**. It starts with getting ready for the project, then two main sprints, and wraps up with testing and documentation.
+## **1. Overview**
 
-This plan makes sure every step, from the start to the finish, is clear, easy to follow, and matches what we need to get done.
+This project will be done in **10 weeks**.
+The planning is divided into:
 
-Each week has tech goals, documentation tasks, and time to think about how it’s going, so we stay on track to hit the **final deadline on December 17**.
+* **Weeks 1–3:** Sprint preparation
+* **Weeks 4–6:** Sprint 1 (Embedded, Backend, Dashboard start)
+* **Weeks 7–9:** Sprint 2 (Dashboard finishing, UX, Research to Market, Enclosure)
+* **Week 10:** Final testing and submitting the full portfolio
 
----
-
-##  Week-by-Week Plan
-
-### **Weeks 1–3: Getting Ready for the Sprint**
-**Goal:** Figure out the project layout, what tools we’ll use, and what the system needs.
-**Main Tasks:**
-- Decide what we want to achieve with the project, what we want to learn, and how big the project will be.
-- Write and sign the **Collaboration Agreement**.
-- Set up the **project structure** on GitLab and get **MkDocs** ready for documentation.
-- Put together the **project plan** and **sprint overview** documents.
-- Get the development environment set up (Visual Studio Code, Git, XAMPP).
-- Look into the RFID module (RC522) and try out talking to the WeMos D1 Mini.
-- Write down all the prep steps and save changes to GitLab regularly.
-
-**What You’ll Turn In:**
-- Collaboration Agreement
-- Project Plan
-- First Look and Tests of Components
+This planning helps me stay on track and know exactly what I need to work on each week.
+The deadline for the full project is **19 December**.
 
 ---
 
-### **Weeks 4–6: Sprint 1 – Building the Basics (Backend, Hardware)**
-**Goal:** Create the main IoT thing that lets people check in and out with RFID.
-**Main Tasks:**
-- Hook up and test the **WeMos D1 Mini** with the **RC522 RFID reader**.
-- Write code to read **RFID UIDs** and send the data to the backend.
-- Build a **PHP + MySQL** backend to store RFID check-in/out info.
-- Set up and test the **database structure** (tables for users, check-ins, and logs).
-- Check that the IoT device and backend can talk to each other using HTTP requests.
-- Write it all down, like code bits and wiring diagrams.
-
-**What You’ll Turn In:**
-- Working version of the IoT system (RFID to backend)
-- Diagram of the database layout
-- Updated documentation and saved changes
+# **2. Week-by-Week Planning**
 
 ---
 
-### **Weeks 7–9: Sprint 2 – Web Dashboard, Hooking It All Up**
-**Goal:** Add a dashboard to the system and make it better for users.
-**Main Tasks:**
-- Design and build a **web dashboard** that shows attendance data.
-- Show check-in and check-out logs that update on their own (using PHP and JavaScript).
-- Add indicators and error messages (for example, “Tag Not Registered”).
-- Check that the system is stable and data moves smoothly between the frontend and backend.
-- Clean up the code and get ready to show off the project.
-- Get feedback from classmates or the teacher and make improvements.
+## **Weeks 1–3 — Sprint Preparation**
 
-**What You’ll Turn In:**
-- Web dashboard that works
-- System all hooked up (hardware + backend + dashboard)
-- Feedback from others and what you changed
+### **Goal**
 
----
+Prepare everything for the project: understand the system, set up the tools, and test the first components.
 
-### **Week 10: Wrapping Up, Handing It In**
-**Goal:** Finish, test, and present the complete IoT thing.
-**Main Tasks:**
-- Do **full testing** of the whole system (RFID → backend → dashboard).
-- Finish the project documentation in MkDocs (system setup, UX, learning log, etc.).
-- Get the final **portfolio** and **working demo** ready and hand them in.
-- Think about what you learned and how you grew.
+### **What I plan to do**
 
-**What You’ll Turn In:**
-- Final portfolio and GitLab place
-- IoT system fully tested and ready to be graded
-- What you learned and how you rate yourself
+* Go through the GitLab project that was already created by the HvA and understand the structure.
+* Read the IoT blueprint on DLO to know what is required for each part of the project.
+* Write my own **Samenwerkingscontract** even though I work alone.
+* Create my **10-week planning**.
+* Set up the development tools I need: VS Code, Docker (phpmyadmin + MariaDB + Nginx), Git, and the WeMos drivers.
+* Start testing the RC522 RFID reader with the WeMos to read UIDs.
+* Document everything and make commits on GitLab every day.
+
+### **Expected results**
+
+* Collaboration Agreement
+* Project planning finished
+* First hardware tests
+* Documentation structure ready
 
 ---
 
-##  Quick Timeline
+## **Weeks 4–6 — Sprint 1 (Embedded + Backend + Dashboard Start)**
 
-| Phase | Weeks | What We're Doing | What You'll Turn In |
-|-------|--------|--------|------------------|
-| Sprint Prep | 1–3 | Planning, setup, looking into things | Collaboration contract, research results |
-| Sprint 1 | 4–6 | Basic IoT stuff | RFID system + backend + database |
-| Sprint 2 | 7–9 | Dashboard ; making it work together | Web dashboard that works |
-| Wrapping Up | 10 | Testing ; documentation | Final portfolio and working demo |
+### **Week 4 – Connecting the Device to the Backend**
+
+**What I plan to do**
+
+* Connect the WeMos D1 Mini to the RC522 RFID reader.
+* Write the first code to read a UID and send it to the backend using HTTP.
+* Make the backend scripts (`post_data.php` and `get_data.php`).
+* Create the first version of the database (users, checkins, rfid_tags).
+* Test the full flow from the device to the backend.
+
+**Expected results**
+
+* Working communication between device and backend
+* JSON output that is ready for the dashboard
 
 ---
 
-##  Tools and Platforms
-- **Hardware:** WeMos D1 Mini, RC522 RFID Reader, RFID tags, LCD Screen, LED
-- **Software:** Visual Studio Code, Docker (PHP ; MySQL), GitLab, MkDocs
-- **How We Work:** Sprint-based, saving changes daily, Definition of Done for each thing to turn in
+### **Week 5 – Starting the Dashboard**
+
+**What I plan to do**
+
+* Build the first version of the dashboard using HTML, CSS, and JavaScript.
+* Show real data from the backend inside a simple table.
+* Prepare places for filters and for the admin vs user pages.
+* Add the first notes to the web documentation.
+
+**Expected results**
+
+* Dashboard version 1 with real data
+* Basic UI layout
+
+---
+
+### **Week 5–6 – Adding Dashboard Logic**
+
+**What I plan to do**
+
+* Add auto-refresh to the table so it updates on its own.
+* Add a search bar and basic filters.
+* Make the table easier to read with colors and a cleaner layout.
+* Prepare the structure for separating admin and normal users.
+
+**Expected results**
+
+* Dashboard that updates on its own
+* Search and filtering options
+
+---
+
+### **Week 6 – Admin and User Views + UID Login**
+
+**What I plan to do**
+
+* Add a login modal where the user enters a UID.
+* Make two views:
+
+  * Admin can see everyone
+  * Normal user sees only their own history
+* Update both backend and frontend to support these roles.
+
+**Expected results**
+
+* Working login system
+* Admin/user dashboard separation
+
+---
+
+# **Weeks 7–9 — Sprint 2 (Dashboard Finishing, UX, RTM, 3D Printing)**
+
+## **Week 7 – Blynk Integration**
+
+**What I plan to do**
+
+* Connect the project with Blynk to add a remote control feature (restart button).
+* Set up the virtual pins correctly.
+* Start writing the Research-to-Market section.
+
+**Expected results**
+
+* Working Blynk connection
+* RTM first version written
+
+---
+
+## **Week 8 – UX Design and Enclosure**
+
+**What I plan to do**
+
+* Design the enclosure in Tinkercad (LCD, RFID, buttons, wiring, LED).
+* Export the files to Cura and check if the design prints correctly.
+* Fix any size problems or alignment issues.
+* Write the UX documentation (design choices, early sketches, measurements).
+
+**Expected results**
+
+* First printed enclosure version
+* Updated UX section
+
+---
+
+## **Week 9 – User Testing and Improvements**
+
+**What I plan to do**
+
+* Do user testing with a few participants.
+* Collect feedback about the enclosure, the scan location, and the dashboard.
+* Improve the design and dashboard based on the feedback.
+* Finish the Research-to-Market and System Architecture documentation.
+
+**Expected results**
+
+* Improved dashboard and enclosure
+* Finished UX + RTM pages
+
+---
+
+# **Week 10 — Final Testing and Submission**
+
+### **What I plan to do**
+
+* Put together the final version of the enclosure.
+* Test the whole system from start to finish:
+  RFID → WeMos → Backend → Dashboard.
+* Add screenshots and videos to the documentation.
+* Clean any code that is not used anymore.
+* Upload everything to GitLab before the deadline.
+
+### **Expected results**
+
+* Working final system
+* Complete portfolio
+* Ready for submission
+
+---
+
+# **3. Summary Timeline**
+
+| Phase              | Weeks | Focus                                   | Expected Outcome                    |
+| ------------------ | ----- | --------------------------------------- | ----------------------------------- |
+| Sprint Preparation | 1–3   | Setup, planning, first tests            | Plan + early hardware tests         |
+| Sprint 1           | 4–6   | Embedded, Backend, Dashboard start      | RFID backend working + dashboard v1 |
+| Sprint 2           | 7–9   | Dashboard finishing, UX, enclosure, RTM | Improved UI + finished UX & RTM     |
+| Final Week         | 10    | Testing & documentation                 | Final product + portfolio           |
+
+---
+
+# **4. Tools & Platforms**
+
+### **Hardware**
+
+* WeMos D1 Mini
+* RC522 RFID Reader
+* RFID Tags
+* LCD + wiring
+* 3D-printed enclosure
+
+### **Software**
+
+* Visual Studio Code
+* Docker
+* MySQL workbench
+* GitLab
+* Tinkercad
+* Ultimaker Cura
+* Blynk IoT
+
+### **Workflow**
+
+* Work in sprints
+* Minimum **4 commits** per working day
+* Clear Definition of Done for each part
+
+---

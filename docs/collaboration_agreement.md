@@ -1,4 +1,4 @@
-# 🤝 Collaboration Agreement — Smart Time Registration Project
+# Collaboration Agreement — Smart Time Registration Project
 
 ## 1. Team Information
 
@@ -113,4 +113,4 @@ By signing below, the undersigned agree to the terms and conditions outlined in 
 
 | Name          | Signature | Date       |
 |---------------|-----------|------------|
-| Aghyad Othman |           | 2025-xx-xx |
+| Aghyad Othman |           | 2025-10-10 |

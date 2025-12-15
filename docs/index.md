@@ -1,22 +1,91 @@
-# Purpose of the Smart Time Registration Blueprint
+# **Smart Time Registration – Project Overview**
 
 {{ mdocotion_header('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2670&q=80') }}
 
+The **Smart Time Registration** system is an IoT solution I built to simulate a real attendance-tracking product.
+It uses **RFID technology** to register when a person checks **in** or **out**, and it sends this information to a backend where all data is stored, processed, and shown on a **web dashboard**.
 
-This design in the **Smart Time Registration blueprint** is prepared in accordance with the overall goal of developing and implementing a connected system for monitoring employee attendance and work time. In this project, IoT technology is utilized to simulate the **registration of check-ins and check-outs** through the use of **RFID tags** and a **WeMos D1 Mini microcontroller**. The RFID reader allows a user to “check in” or “check out” by scanning their tag at a defined point, such as an **office entrance** or **workstation**.  
-
-The integration of features like **data logging**, **dashboard visualization**, and **status updates** makes the system useful for various user groups, including small businesses, offices, and educational environments focused on IoT applications.  
-
----
-
-## Key Objectives
-
-- **Smart Time Registration**: Demonstrate how RFID tags and readers can be applied to register employee check-in and check-out events in real time.  
-- **Data Logging**: Store attendance data in a backend database for analysis and reporting.  
-- **Dashboard Visualization**: Provide a clear overview of which users are currently checked in or out through a web-based interface.  
-- **Practical Learning**: Serve as a practical IoT learning project, combining embedded hardware, backend development, and frontend design.  
-- **Scalability**: Provide a foundation that can be extended to more advanced time-tracking or access-control systems, such as NFC-based identification or mobile authentication.  
+The goal of this project is to combine **embedded development**, **backend logic**, **frontend dashboard**, **UX design**, and **3D enclosure design** into one complete working system.
 
 ---
 
-The **Smart Time Registration blueprint** is a scalable and flexible basis for anyone interested in building, extending, or improving IoT-based monitoring systems for **attendance tracking**, **access control**, or other real-world applications where **presence detection** and **time management** are required.  
+# **What the System Does**
+
+* A user scans an RFID tag on the **RC522 reader**
+* The **WeMos D1 Mini (ESP8266)** reads the UID
+* The device sends the scan to the **backend** through HTTP
+* The backend stores the timestamp in **MariaDB**
+* The **dashboard** displays real-time check-ins and check-outs
+* Admins can see all users, while normal users see only their own logs
+
+This setup demonstrates how real companies track attendance or control access using IoT technologies.
+
+---
+
+# **Main Features of the Project**
+
+### **RFID Check-In / Check-Out**
+
+Real-time registration using the RC522 reader and RFID tags.
+
+### **Backend With Database**
+
+Built with PHP + MariaDB running in Docker.
+All scans are saved securely with timestamps.
+
+### **Web Dashboard**
+
+Made with HTML, CSS, and JavaScript:
+
+* Shows live attendance
+* Auto-refresh
+* Search and filtering
+* Admin/user separation
+* UID login modal
+
+### **Mobile Integration (Blynk)**
+
+The system also supports a **remote restart** feature through the Blynk IoT app.
+
+### **UX Design**
+
+I designed the enclosure and UI with a focus on clarity and usability.
+
+### **3D-Printed Enclosure**
+
+Created in Tinkercad and printed with Cura, designed to fit the WeMos, RC522, wiring, and LEDs.
+
+---
+
+# **Why This Project Is Useful**
+
+This system forms a strong base for any real attendance or access-control product.
+It can easily be extended with:
+
+* NFC support
+* Employee accounts
+* Mobile notifications
+* Exporting logs
+* Multi-device deployment
+
+It also demonstrates the complete lifecycle of an IoT product — from hardware and code to UX and 3D design.
+
+---
+
+# **What You Will Find in This Portfolio**
+
+* **System Architecture** – full data flow + diagrams
+* **Embedded Documentation** – WeMos code, wiring, RFID logic
+* **Web Documentation** – backend API, dashboard code
+* **UX Design** – sketches, enclosure modelling, user testing
+* **Research to Market** – mobile integration and market perspective
+* **Learning Journal** – week-by-week progress
+
+---
+
+# **Final Result**
+
+The Smart Time Registration system is a complete IoT solution that shows how RFID, backend logic, web dashboards, and UX design can work together to create a functional and realistic product.
+
+---
+
