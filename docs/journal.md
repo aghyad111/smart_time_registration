@@ -72,6 +72,13 @@ This step was essential before connecting the embedded part to the backend.
 
 RFID modules like the RC522 are known to be sensitive to wiring and voltage fluctuations.
 
+This week I also worked on creating the first version of the database for the Smart Time Registration system. I designed the three main tables the system needs: **users**, **rfid_tags**, and **checkins**. At first, the goal was simply to store the UID and the IN/OUT status coming from the WeMos without errors.
+
+While building this first version, I learned that the design of the database directly affects how easy or hard it is to write the backend. Even small changes in column types or relationships can impact how the API inserts or fetches the data. This early setup helped me understand how the data flows through the project: from scanning the RFID tag, to inserting the record in MySQL, and then showing it on the dashboard.
+
+This was my first moment where I realized that a clean and simple structure is important before adding more advanced logic later.
+
+
 ---
 
 # **Weeks 4–6 — Sprint 1 (IoT Core + Backend + Dashboard Start)**
@@ -92,6 +99,19 @@ At this stage, the frontend dashboard was not built yet, but confirming clean ba
 
 Testing APIs separately before frontend integration follows good  
 [REST API design principles](https://www.oreilly.com/library/view/rest-api-design/9781449317904/).
+
+
+### Redesigning the Database and Creating the ERD
+
+During this period, I redesigned the database to make it more organized and scalable. At first I only focused on making it work, but later I updated the structure so that it follows proper normalization (1NF, 2NF, 3NF). I also created an ERD in MySQL Workbench to visualize the relationships.
+
+The ERD helped me understand how each table connects:
+- one user → one RFID tag  
+- each tag → many check-in/out records  
+
+By creating the ERD, I could see why certain decisions made the system stronger, such as keeping check-ins in a separate table and enforcing foreign keys. This also made the backend queries more reliable, because every record is linked correctly to both a tag and a user.
+
+This step gave me a better understanding of why database design matters in real IoT projects, not just coding.
 
 
 ---
@@ -148,6 +168,13 @@ This was one of the most important learning phases of the project.
 ## **Week 6 – Admin vs User Logic & UID Login Modal**
 
 After building the basic UI, I implemented **role-based access**.
+
+### Adding Admin Validation Using the Database
+
+This week I added the logic for admin permissions in the system by introducing the **is_admin** column in the users table. My dashboard does not use a password login, so the UID itself must determine what the user is allowed to see. Because of that, the backend now checks the UID, finds the matching user, and reads the is_admin value to decide whether the person is an admin or a normal user.
+
+This change made the system more realistic and safer. Instead of hard-coding admin rights in JavaScript, the role is stored in the database and returned to the frontend through JSON. I learned how authorization should be handled: the backend must control access, not the frontend. This made the dashboard flexible, because I can now add more admins simply by updating the database instead of modifying code.
+
 
 ### Requirements:
 
