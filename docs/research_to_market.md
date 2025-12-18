@@ -181,10 +181,15 @@ Admins and normal users are now differentiated. Only **Aghyad Othman** has admin
 
 ###  Blynk Mobile Integration
 
-Real-time system restart through phone, and future potential for mobile logging.
+Real-time system control through the phone, including restarting the device and viewing the last user’s name, status, and timestamp, with future potential for full mobile logging.
 
 ![blynk Screenshot](assets/blynk_restart_off.jpeg)
+
 ![blynk Screenshot](assets/blynk_restart_on.jpeg)
+
+![blynk Screenshot](assets/blynk_datastreams.JPG)
+
+
 
 
 ###  Admin Dashboard
