@@ -173,15 +173,20 @@ All required files are included in the repository:
 
     [Ultimaker Design Preview Video - design cover](../assets/UM2C_design_cover_v2%20-%20UltiMaker%20Cura%202025-12-15%2017-50-12.mp4)
 
-    [Ultimaker Design Preview Video - final ux parts](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-15%2017-38-27.mp4)
+    [Ultimaker Design Preview Video - final ux parts](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-13%2022-08-02.mp4)
 
 
 
 * Screenshots of Cura settings
+  * enclosure_settings
 
     ![Design Screenshot](../assets/ultimaker_screenshot_3.JPG)
 
+  * cover_settings  
+
     ![Design Screenshot](../assets/design_cover_settings.JPG)
+
+  * final_ux_parts_settings
 
     ![Design Screenshot](../assets/final_ux_parts_settings.JPG)
 
@@ -189,7 +194,24 @@ All required files are included in the repository:
 
 
 
-* > (In Progress) Photos of the printed enclosure 
+* Photos of the printed enclosure 
+
+  ![Design Screenshot](../assets/enclosure/ux_design_unplugged.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/ux_design_final_enclosure.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/ux_design_closer_view.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/different_angle_ux_enclosure.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/lcd_ux_part.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/rfid_window_ux_part.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/scan_here_label.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/usb_port_ux_part.jpeg)
+
 
 ---
 

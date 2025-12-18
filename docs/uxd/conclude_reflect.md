@@ -17,12 +17,16 @@ These features were tested and validated during user testing, and all participan
 
 Pictures on the portfolio show:
 
-* The final working hardware
+* RFID interaction without enclosure
+
+     [RFID interaction without enclosure video](../assets/RFID_interaction.MOV)
 
 
-* RFID interaction
+* The final working hardware with the web dashboard
 
-     [RFID interaction video](../assets/RFID_interaction.MOV)
+     [RFID interaction after making the ux enclosure video](../assets/enclosure/Final_test_functionalities.mov)
+
+     [dashboard view video](../assets/Dashboard_final_test.mp4)
 
 
 * Live updated web dashboard
