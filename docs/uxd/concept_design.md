@@ -189,12 +189,16 @@ These settings produce a strong, clean, and efficient print without wasting mate
 
     [Ultimaker Design Preview Video](../assets/UM2C_design_cover_v2%20-%20UltiMaker%20Cura%202025-12-15%2017-50-12.mp4)
 
-    [Ultimaker Design Preview Video](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-15%2017-38-27.mp4)
+    [Ultimaker Design Preview Video](../assets/UM2C_final_ux_parts%20-%20UltiMaker%20Cura%202025-12-13%2022-08-02.mp4)
 
 
 * **Screenshot of the Full 3D Model Placed on the Build Plate**
 
     ![Design Screenshot](../assets/ultimaker_screenshot_2.JPG)
+
+    ![Design Screenshot](../assets/ultimaker_screenshot_cover_prepare.JPG)
+
+    ![Design Screenshot](../assets/ultimaker_screenshot_final_ux_prepare.JPG)
 
 
 * **Screenshot of the Estimated Time, Weight & Filament Length**
@@ -328,7 +332,22 @@ All design files are included and linked:
 
 * **Photos of the printed case** 
 
-    > In Progress
+  ![Design Screenshot](../assets/enclosure/ux_design_unplugged.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/ux_design_final_enclosure.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/ux_design_closer_view.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/different_angle_ux_enclosure.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/lcd_ux_part.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/rfid_window_ux_part.jpeg)
+  
+  ![Design Screenshot](../assets/enclosure/scan_here_label.jpeg)
+
+  ![Design Screenshot](../assets/enclosure/usb_port_ux_part.jpeg)
+
 
 * **Embedded code (.ino)**
 
