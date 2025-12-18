@@ -285,6 +285,7 @@ In the future, I would:
 * prototype multiple enclosure versions earlier,  
 * involve more diverse test users,  
 * and validate firmware behaviour sooner with mock data.
+* avoid using glue to close the enclosure and instead use screws so the case can be opened safely for repairs or upgrades,
 
 This approach will make the next iteration even more robust, intuitive, and user-friendly.
 
