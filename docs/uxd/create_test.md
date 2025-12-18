@@ -213,6 +213,12 @@ All required files are included in the repository:
   ![Design Screenshot](../assets/enclosure/usb_port_ux_part.jpeg)
 
 
+* The final working hardware with the web dashboard
+
+     [RFID interaction after making the ux enclosure video](../assets/enclosure/Final_test_functionalities.mov)
+
+     [dashboard view video](../assets/Dashboard_final_test.mp4)
+     
 ---
 
 #  User Testing

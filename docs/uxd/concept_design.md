@@ -343,10 +343,12 @@ All design files are included and linked:
   ![Design Screenshot](../assets/enclosure/lcd_ux_part.jpeg)
 
   ![Design Screenshot](../assets/enclosure/rfid_window_ux_part.jpeg)
-  
+
   ![Design Screenshot](../assets/enclosure/scan_here_label.jpeg)
 
   ![Design Screenshot](../assets/enclosure/usb_port_ux_part.jpeg)
+
+
 
 
 * **Embedded code (.ino)**
@@ -377,9 +379,12 @@ Each version reflects a different stage of testing and improvement.
 
 | Version | STL File Name | Description |
 |--------|----------------|-------------|
-| **v1** | [First design verion](../assets/ux_design_v1.stl) | First enclosure version. Correct outer dimensions, but the internal height was too low for clean wiring. No adjustments yet for real component tolerances. |
-| **v2** | [Second design verion after height adjustment](../assets/ux_design_v2.stl) | Height was increased to make space for wiring. However, button and USB port holes were still too tight and did not fit the real components properly. |
-| **v3 (final)** | [Final design verion](../assets/ux_design_push_button.stl)| Final updated version. Corrected button hole size, enlarged USB port opening, improved tolerances, and ensured all components fit safely and securely. |
+| **v1** | [First enclosure design verion](../assets/ux_design_v1.stl) | First enclosure version. Correct outer dimensions, but the internal height was too low for clean wiring. No adjustments yet for real component tolerances. |
+| **v2** | [Second enclosure design verion after height adjustment](../assets/ux_design_v2.stl) | Height was increased to make space for wiring. However, button and USB port holes were still too tight and did not fit the real components properly. |
+| **v3 (final)** | [Final enclosure design verion](../assets/ux_design_push_button.stl)| Final updated version. Corrected button hole size, enlarged USB port opening, improved tolerances, and ensured all components fit safely and securely. |
+| **Cover – v1** | [Cover v1](../assets/design_cover.stl) | First attempt at the cover. Dimensions matched the enclosure but tolerances were too tight. |
+| **Cover – v2 (final)** | [Cover v2 – Final](../assets/design_cover_v2.stl) | Final cover version with corrected tolerances . |
+| **final ux parts** | [ux final adjustments](../assets/final_ux_parts.stl) | the final version of the ux adjustments for all needed parts of the enclosure including (LCD screen - RFID window - USB port hole - SCAN HERE label). |
 
 All versions are included in the portfolio to show the design evolution and how the enclosure was improved step-by-step based on real-world testing.
 
