@@ -282,6 +282,7 @@ and tight spaces inside the enclosure—only appeared when real users tested the
 Solving these challenges improved both usability and durability.
 
 In the future, I would:
+
 * prototype multiple enclosure versions earlier,  
 * involve more diverse test users,  
 * and validate firmware behaviour sooner with mock data.
