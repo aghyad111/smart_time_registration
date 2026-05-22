@@ -1,5 +1,7 @@
 site_name: "IoT - Students' Portfolio"
 
+nav:
+    - Home: index.md
 theme:
     name: material
     custom_dir: mdocotion/
