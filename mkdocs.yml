@@ -2,6 +2,13 @@ site_name: "IoT - Students' Portfolio"
 
 nav:
     - Home: index.md
+    - Collaboration Agreement: collaboration_agreement.md
+    - Journal: journal.md
+    - Project Planning: project_planning.md
+    - Research to Market: research_to_market.md
+    - Research to Market Implementation: research_to_market_implementation.md
+    - System Architecture: system_architecture.md
+    
 theme:
     name: material
     custom_dir: mdocotion/
