@@ -1,0 +1,159 @@
+:root {
+  --ns-yellow: #ffc917;
+  --ns-yellow-dark: #e6b400;
+  --ns-navy: #003082;
+  --ns-navy-dark: #001f57;
+  --ns-bg: #f5f6f8;
+  --ns-text: #1a1a1a;
+  --ns-border: #dadfe5;
+  --ns-error: #c8102e;
+  --ns-success: #0f8a3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--ns-bg);
+  color: var(--ns-text);
+}
+
+.ns-header {
+  background-color: var(--ns-yellow);
+  border-bottom: 4px solid var(--ns-navy);
+}
+
+.ns-header__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ns-logo {
+  background-color: var(--ns-navy);
+  color: var(--ns-yellow);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.ns-header__title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ns-navy-dark);
+}
+
+.ns-main {
+  max-width: 600px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.ns-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 48, 130, 0.1);
+  padding: 40px;
+  border-top: 6px solid var(--ns-yellow);
+}
+
+.ns-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  color: var(--ns-navy);
+}
+
+.ns-subtitle {
+  margin: 0 0 28px;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.ns-field {
+  margin-bottom: 20px;
+}
+
+.ns-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ns-navy-dark);
+  font-size: 0.9rem;
+}
+
+.ns-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ns-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ns-field input:focus {
+  outline: none;
+  border-color: var(--ns-yellow-dark);
+  box-shadow: 0 0 0 3px rgba(255, 201, 23, 0.35);
+}
+
+.ns-field input:invalid:not(:placeholder-shown) {
+  border-color: var(--ns-error);
+}
+
+.ns-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--ns-yellow);
+  color: var(--ns-navy);
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.ns-btn:hover {
+  background-color: var(--ns-yellow-dark);
+}
+
+.ns-btn:active {
+  transform: translateY(1px);
+}
+
+.ns-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ns-message {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.ns-message.success {
+  color: var(--ns-success);
+}
+
+.ns-message.error {
+  color: var(--ns-error);
+}
+
+.ns-footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 0.85rem;
+}
