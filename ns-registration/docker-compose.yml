@@ -1,0 +1,30 @@
+version: "3.7"
+services:
+  php:
+    build:
+      context: ./docker/php
+    container_name: ns-registration-php
+    ports:
+      - "8080:80"
+    volumes:
+      - "./public:/var/www/html"
+    environment:
+      - DB_HOST=mariadb
+      - DB_USER=root
+      - DB_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpass}
+      - DB_NAME=ns_registration
+    depends_on:
+      - mariadb
+
+  mariadb:
+    image: mariadb:11
+    container_name: ns-registration-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpass}
+      - MYSQL_DATABASE=ns_registration
+    volumes:
+      - db_data:/var/lib/mysql
+      - "./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql"
+
+volumes:
+  db_data:

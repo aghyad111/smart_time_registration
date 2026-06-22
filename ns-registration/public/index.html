@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NS | Werknemersregistratie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="ns-header">
+    <div class="ns-header__inner">
+      <div class="ns-logo">NS</div>
+      <span class="ns-header__title">Werknemersregistratie</span>
+    </div>
+  </header>
+
+  <main class="ns-main">
+    <div class="ns-card">
+      <h1>Nieuwe medewerker registreren</h1>
+      <p class="ns-subtitle">
+        Vul de gegevens in om een medewerker te koppelen aan een RFID-tag voor de tijdregistratie.
+      </p>
+
+      <form id="registrationForm" novalidate>
+        <div class="ns-field">
+          <label for="name">Volledige naam</label>
+          <input type="text" id="name" name="name" placeholder="bijv. Aghyad Othman" required>
+        </div>
+
+        <div class="ns-field">
+          <label for="email">E-mailadres</label>
+          <input type="email" id="email" name="email" placeholder="naam@ns.nl" required>
+        </div>
+
+        <div class="ns-field">
+          <label for="department">Afdeling</label>
+          <input type="text" id="department" name="department" placeholder="bijv. Operations">
+        </div>
+
+        <div class="ns-field">
+          <label for="uid">RFID UID</label>
+          <input type="text" id="uid" name="uid" placeholder="bijv. N3A84667" required>
+        </div>
+
+        <button type="submit" class="ns-btn">Registreren</button>
+
+        <p id="formMessage" class="ns-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="ns-footer">
+    &copy; 2026 NS Registration Demo &mdash; geinspireerd op de NS huisstijl
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
